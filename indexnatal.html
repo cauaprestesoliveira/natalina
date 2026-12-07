@@ -1,0 +1,2088 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#c8102e">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Eleição pra Patroa do Ano — um presente de Natal.">
+<title>🎄 Eleição pra Patroa do Ano</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%84%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Plus+Jakarta+Sans:wght@400;600;800&family=Rubik:wght@600;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   ESTILO — gibi natalino: bordas grossas, sombras duras, adesivos tortos
+   ========================================================= */
+:root{
+  --red:#c8102e; --red-dark:#8e0b20;
+  --green:#116b3f; --green-dark:#0b3d25; --green-light:#2fbf71;
+  --gold:#f6c343; --gold-dark:#c8960c; --gold-light:#ffe58a;
+  --cream:#fff7e6; --ink:#151515; --white:#fff;
+  --sat:env(safe-area-inset-top,0px); --sab:env(safe-area-inset-bottom,0px);
+  --sal:env(safe-area-inset-left,0px); --sar:env(safe-area-inset-right,0px);
+  --ticker-h:48px;
+  --f-titulo:'Bangers','Impact','Arial Black',sans-serif;
+  --f-botao:'Rubik','Arial Black',system-ui,sans-serif;
+  --f-texto:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --f-mono:'Space Mono',ui-monospace,Menlo,Consolas,monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth;overflow-x:hidden}
+@supports (overflow:clip){html{overflow-x:clip}}
+body{
+  margin:0;font-family:var(--f-texto);font-size:18px;line-height:1.55;color:var(--ink);
+  background-color:var(--green-dark);
+  background-image:radial-gradient(rgba(255,255,255,.07) 1.6px,transparent 1.8px);
+  background-size:18px 18px;
+  overflow-x:hidden;-webkit-tap-highlight-color:transparent;
+}
+@supports (overflow:clip){body{overflow-x:clip}}
+body.travado{overflow:hidden}
+img{max-width:100%;display:block}
+button{font:inherit;color:inherit}
+:focus{outline:none}
+:focus-visible{outline:4px solid #ffd400;outline-offset:3px;box-shadow:0 0 0 7px var(--ink)}
+.sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- Botões ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.4em;
+  min-height:48px;min-width:44px;padding:.6em 1.2em;
+  font-family:var(--f-botao);font-weight:800;font-size:1.05rem;line-height:1.2;text-align:center;
+  border:3px solid var(--ink);border-radius:14px;background:var(--gold);color:var(--ink);
+  box-shadow:4px 4px 0 var(--ink);cursor:pointer;text-decoration:none;
+  transition:transform .12s ease,box-shadow .12s ease;touch-action:manipulation;user-select:none;-webkit-user-select:none;
+}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.btn[disabled]{opacity:.6;cursor:not-allowed}
+.btn-grande{font-size:1.25rem;padding:.8em 1.4em;min-height:60px;background:var(--green-light)}
+.btn-sec{background:var(--white)}
+.btn-vermelho{background:var(--red);color:#fff}
+.pulsa{animation:pulsa 1.4s ease-in-out infinite}
+@keyframes pulsa{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+
+/* ---------- Tela de bloqueio ---------- */
+.bloqueio{
+  position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;
+  background:radial-gradient(circle at 50% 30%,#d9213e 0%,var(--red) 40%,var(--red-dark) 100%);
+  color:#fff;overflow-y:auto;-webkit-overflow-scrolling:touch;transition:opacity .55s ease,transform .55s ease;
+}
+.bloqueio.saindo{opacity:0;transform:scale(1.06);pointer-events:none}
+.fita{
+  flex:0 0 auto;height:30px;border-block:3px solid var(--ink);
+  background:repeating-linear-gradient(-45deg,#fff 0 18px,var(--red) 18px 36px);
+  background-size:51px 30px;animation:fitaAnda 1.2s linear infinite;
+}
+.fita-topo{margin-top:var(--sat)}
+.fita-base{margin-bottom:var(--sab);margin-top:auto}
+@keyframes fitaAnda{to{background-position:51px 0}}
+.bloqueio-conteudo{
+  width:100%;max-width:520px;margin:0 auto;padding:22px calc(18px + var(--sar)) 18px calc(18px + var(--sal));
+  text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px;
+}
+.sirene{font-size:3.6rem;line-height:1;animation:sirene .8s ease-in-out infinite;filter:drop-shadow(0 0 0 rgba(255,230,0,0))}
+@keyframes sirene{0%,100%{transform:rotate(-12deg) scale(1);filter:drop-shadow(0 0 4px #ffeb3b)}50%{transform:rotate(12deg) scale(1.12);filter:drop-shadow(0 0 22px #ffeb3b)}}
+.bloq-titulo{
+  margin:0;font-family:var(--f-titulo);font-weight:400;letter-spacing:.04em;
+  font-size:clamp(2.1rem,10vw,3.2rem);line-height:1.02;color:#fff;
+  text-shadow:3px 3px 0 var(--ink),-1px -1px 0 var(--ink),1px -1px 0 var(--ink),-1px 1px 0 var(--ink);
+}
+.bloq-sub{margin:0;font-size:1.1rem;font-weight:600}
+.bloq-sub strong{font-family:var(--f-botao);font-weight:900;font-size:1.3rem;background:var(--gold);color:var(--ink);padding:0 .3em;border:2px solid var(--ink);border-radius:6px;display:inline-block;transform:rotate(-2deg)}
+.bloq-sub .aka{display:block;font-size:1rem;opacity:.95;margin-top:4px}
+.terminal{
+  width:100%;text-align:left;background:#0b0f0c;color:#4dff88;font-family:var(--f-mono);font-size:.95rem;line-height:1.5;
+  border:3px solid var(--ink);border-radius:12px;box-shadow:5px 5px 0 var(--ink);padding:12px 14px;min-height:190px;
+}
+.terminal p{margin:0 0 2px;word-break:break-word}
+.terminal .valor{color:#ffe066;font-weight:700}
+.terminal .cursor::after{content:'▋';animation:pisca 1s steps(2) infinite;margin-left:2px}
+@keyframes pisca{50%{opacity:0}}
+.fuga-zona{position:relative;width:100%;height:130px}
+.btn-fuga{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#fff;transition:left .25s ease,top .25s ease;white-space:nowrap}
+.btn-fuga.movido{transform:none}
+.btn-fuga.movido:active{transform:translate(3px,3px)}
+
+/* ---------- Flash / confete / neve ---------- */
+.flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:110}
+.flash.on{animation:flash .7s ease-out}
+@keyframes flash{0%{opacity:1}100%{opacity:0}}
+.confete{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:99}
+.neve{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.floco{position:absolute;top:-24px;color:#fff;opacity:.85;will-change:transform;animation:cair var(--d,12s) linear var(--atraso,0s) infinite;font-size:var(--t,14px);line-height:1}
+@keyframes cair{0%{transform:translate3d(0,0,0) rotate(0)}100%{transform:translate3d(var(--x,20px),calc(100vh + 40px),0) rotate(240deg)}}
+
+/* ---------- Letreiro URGENTE ---------- */
+.ticker{
+  position:fixed;top:0;left:0;right:0;z-index:50;height:calc(var(--ticker-h) + var(--sat));padding-top:var(--sat);
+  display:flex;align-items:stretch;background:var(--red);color:#fff;border-bottom:3px solid var(--ink);
+  font-family:var(--f-botao);font-weight:800;font-size:1rem;
+}
+.ticker-tag{
+  flex:0 0 auto;display:flex;align-items:center;gap:6px;padding:0 12px 0 calc(12px + var(--sal));
+  background:var(--gold);color:var(--ink);border-right:3px solid var(--ink);letter-spacing:.06em;
+}
+.ticker-tag::before{content:'';width:10px;height:10px;border-radius:50%;background:var(--red);animation:pisca 1s steps(2) infinite}
+.ticker-janela{flex:1;overflow:hidden;display:flex;align-items:center;min-width:0}
+.ticker-trilho{display:flex;white-space:nowrap;will-change:transform;animation:rolar var(--dur,60s) linear infinite}
+.ticker-trilho span{padding:0 22px}
+.ticker-trilho span::after{content:'★';margin-left:44px;color:var(--gold)}
+@keyframes rolar{to{transform:translate3d(-50%,0,0)}}
+
+/* ---------- Layout ---------- */
+main{position:relative;z-index:1;max-width:720px;margin:0 auto;padding:calc(var(--ticker-h) + var(--sat) + 18px) calc(14px + var(--sar)) calc(90px + var(--sab)) calc(14px + var(--sal))}
+.secao{margin:0 0 34px;scroll-margin-top:calc(var(--ticker-h) + var(--sat) + 12px)}
+.card{background:var(--cream);border:4px solid var(--ink);border-radius:18px;box-shadow:8px 8px 0 var(--ink);padding:20px 16px}
+.titulo-secao{
+  margin:0 0 16px;font-family:var(--f-titulo);font-weight:400;letter-spacing:.04em;font-size:clamp(2rem,9vw,2.8rem);line-height:1.05;
+  color:#fff;text-align:center;text-shadow:3px 3px 0 var(--ink),-1px -1px 0 var(--ink),1px -1px 0 var(--ink),-1px 1px 0 var(--ink);
+}
+.adesivo{
+  display:inline-block;font-family:var(--f-botao);font-weight:900;font-size:1rem;letter-spacing:.03em;padding:.35em .8em;
+  border:3px solid var(--ink);border-radius:10px;box-shadow:4px 4px 0 var(--ink);background:var(--gold);color:var(--ink);
+  transform:rotate(var(--r,-3deg));
+}
+
+/* ---------- Abertura ---------- */
+.abertura{background:var(--red);color:#fff;text-align:center;padding:26px 14px 24px;position:relative;overflow:hidden}
+.abertura::before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.12) 2px,transparent 2.2px);background-size:16px 16px;pointer-events:none}
+.abertura>*{position:relative}
+.adesivos-linha{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:6px 0}
+.feliz{margin:14px 0 18px;font-family:var(--f-titulo);font-weight:400;line-height:1}
+.feliz-linha{display:block;font-size:clamp(2.6rem,13vw,4.2rem);letter-spacing:.05em;text-shadow:4px 4px 0 var(--ink),-1px -1px 0 var(--ink),1px -1px 0 var(--ink),-1px 1px 0 var(--ink)}
+.nome-adesivo{
+  display:inline-block;margin-top:12px;padding:.08em .35em;max-width:100%;overflow-wrap:anywhere;
+  font-size:clamp(2.8rem,15vw,5.2rem);letter-spacing:.04em;color:var(--ink);background:var(--gold);
+  border:5px solid var(--ink);border-radius:14px;box-shadow:8px 8px 0 var(--ink);
+  transform-origin:50% -20%;animation:balanca 3s ease-in-out infinite;
+}
+@keyframes balanca{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(3deg)}}
+.instrucao{font-weight:800;margin:18px 0 10px;font-size:1.05rem}
+.apelidos{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.apelido{transform:rotate(var(--r,0deg))}
+.apelido:active{transform:rotate(var(--r,0deg)) translate(3px,3px)}
+.carregando{margin:24px 0 6px;background:var(--cream);color:var(--ink);text-align:left;padding:16px}
+.carregando-txt{font-family:var(--f-mono);font-weight:700;font-size:1rem;margin:0 0 10px}
+.barra{height:36px;border:3px solid var(--ink);border-radius:999px;background:#fff;overflow:hidden}
+.barra-fill{height:100%;width:0;background:repeating-linear-gradient(45deg,var(--green) 0 14px,var(--green-light) 14px 28px);border-right:3px solid var(--ink);transition:width 3.2s cubic-bezier(.2,.8,.3,1)}
+.barra.erro .barra-fill{background:repeating-linear-gradient(45deg,var(--red) 0 14px,#ff5a6e 14px 28px)}
+.barra.erro{animation:treme .4s linear 2}
+.erro-msg{margin:12px 0 0;font-weight:800;color:var(--red-dark)}
+.erro-msg .btn{margin-top:10px}
+.btn-proibido{margin-top:22px;background:#fff;color:var(--red);font-size:1.2rem;animation:tenta 2.6s ease-in-out infinite}
+@keyframes tenta{0%,86%,100%{transform:rotate(0)}89%{transform:rotate(-4deg)}93%{transform:rotate(4deg)}96%{transform:rotate(-2deg)}}
+
+/* ---------- Campanha / dossiê ---------- */
+.dossie{position:relative;padding:0;overflow:hidden}
+.dossie-topo{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:var(--ink);color:#fff;padding:12px 16px;font-family:var(--f-botao);font-weight:900;letter-spacing:.04em}
+.dossie-topo .oficial{background:var(--red);border:2px solid #fff;border-radius:8px;padding:2px 10px}
+.dossie-corpo{padding:22px 16px 20px;position:relative}
+.santinho{position:relative;width:min(220px,62vw);margin:6px auto 22px;background:#fff;border:4px solid var(--ink);padding:10px 10px 52px;box-shadow:6px 6px 0 var(--ink);transform:rotate(-2deg)}
+.foto-moldura{aspect-ratio:3/4;width:100%;display:grid;place-items:center;overflow:hidden;border:3px solid var(--ink);background:linear-gradient(160deg,var(--gold-light),var(--gold) 60%,var(--gold-dark))}
+.foto-moldura img{width:100%;height:100%;object-fit:cover}
+.foto-emoji{font-size:5rem;line-height:1}
+.placa{position:absolute;bottom:8px;left:50%;transform:translateX(-50%) rotate(2deg);background:var(--red);color:#fff;font-family:var(--f-botao);font-weight:900;font-size:1.6rem;letter-spacing:.03em;padding:0 .55em;border:3px solid var(--ink);border-radius:6px;white-space:nowrap}
+.carimbo{
+  position:absolute;top:96px;right:10px;z-index:2;transform:rotate(-16deg);
+  font-family:var(--f-botao);font-weight:900;font-size:1.1rem;line-height:1.1;text-align:center;letter-spacing:.06em;
+  color:var(--red);border:4px double var(--red);border-radius:10px;padding:.3em .5em;background:rgba(255,247,230,.85);
+  animation:carimba .6s cubic-bezier(.3,1.8,.5,1) both;
+}
+@keyframes carimba{0%{transform:rotate(-16deg) scale(2.4);opacity:0}100%{transform:rotate(-16deg) scale(1);opacity:1}}
+.ficha{margin:0;display:grid;gap:0;border:3px solid var(--ink);border-radius:12px;overflow:hidden;background:#fff}
+.ficha div{padding:10px 12px;border-bottom:2px dashed #bbb}
+.ficha div:last-child{border-bottom:0}
+.ficha dt{font-family:var(--f-mono);font-weight:700;font-size:1rem;text-transform:uppercase;color:#555}
+.ficha dd{margin:2px 0 0;font-weight:800;font-size:1.08rem}
+.subtitulo{font-family:var(--f-botao);font-weight:900;font-size:1.25rem;margin:24px 0 10px;display:flex;align-items:center;gap:8px}
+.lista{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.lista li{background:#fff;border:3px solid var(--ink);border-radius:12px;padding:10px 12px 10px 46px;position:relative;font-weight:600;box-shadow:3px 3px 0 var(--ink)}
+.lista li::before{content:var(--ic,'✅');position:absolute;left:12px;top:10px}
+.lista .nota{display:block;font-weight:400;font-size:.95rem;color:#5a5a5a;font-style:italic}
+.lista-plano li{--ic:'📜'}
+.bilhete{position:relative;margin:30px 4px 6px;background:#ffe680;border:3px solid var(--ink);border-radius:6px;box-shadow:6px 6px 0 var(--ink);padding:26px 18px 18px;transform:rotate(-1deg);font-size:1.12rem;}
+#mensagem{white-space:pre-line;display:block}
+.bilhete::before{content:'';position:absolute;top:-14px;left:50%;width:110px;height:26px;transform:translateX(-50%) rotate(3deg);background:rgba(255,255,255,.7);border:2px solid rgba(0,0,0,.15)}
+.bilhete-titulo{font-family:var(--f-botao);font-weight:900;font-size:1.15rem;margin:0 0 8px;white-space:normal}
+.assinatura{display:block;margin-top:14px;font-weight:800;text-align:right;white-space:normal}
+
+/* ---------- Urna ---------- */
+.urna{background:#d9d3c3;border:4px solid var(--ink);border-radius:18px;box-shadow:8px 8px 0 var(--ink);padding:14px;display:grid;gap:14px}
+@media (min-width:700px){.urna{grid-template-columns:1.25fr 1fr;align-items:start}}
+.urna-tela{
+  position:relative;background:#f3f3ee;color:#111;border:5px solid #4a4a4a;border-radius:8px;min-height:340px;padding:12px;
+  font-family:var(--f-mono);font-size:1rem;line-height:1.35;overflow:hidden;box-shadow:inset 0 0 0 3px #bdbdb5;display:flex;flex-direction:column;
+}
+.urna-tela.proibido{background:var(--red);color:#fff;animation:treme .35s linear 2}
+.urna-tela.coracao{background:#fff3c4;box-shadow:inset 0 0 0 4px var(--red)}
+.urna-tela.coracao .tela-grande{color:var(--red)}
+.urna-tela.fim-tela{justify-content:center;align-items:center}
+.tela-topo{font-size:1rem}
+.tela-cargo{font-weight:700;font-size:1.35rem;text-align:center;margin:8px 0 10px}
+.tela-num{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.num-caixa{display:inline-grid;place-items:center;width:44px;height:54px;border:2px solid #111;font-size:2rem;font-weight:700;background:#fff;color:#111}
+.num-caixa.atual{animation:piscaBorda 1s steps(2) infinite}
+@keyframes piscaBorda{50%{background:#111}}
+.tela-cand{display:flex;gap:12px;align-items:flex-start;margin-top:4px}
+.tela-cand .foto-moldura{width:96px;flex:0 0 96px;border-width:2px}
+.tela-cand .foto-emoji{font-size:3rem}
+.tela-info p{margin:0 0 6px}
+.tela-info b{display:block;font-size:1.05rem}
+.tela-grande{font-weight:700;font-size:1.6rem;text-align:center;margin:18px 0 8px;line-height:1.2}
+.tela-rodape{margin-top:auto;border-top:2px solid #111;padding-top:6px;font-size:.95rem}
+.proibido .tela-rodape{border-color:#fff}
+.fim{font-size:clamp(4.5rem,24vw,7rem);font-weight:700;letter-spacing:.12em;line-height:1}
+.fim-sub{font-size:1.1rem;margin-top:8px;text-align:center}
+.urna-teclado{background:#2a2a2a;border:3px solid var(--ink);border-radius:14px;padding:14px}
+.urna-marca{color:#ddd;font-family:var(--f-botao);font-weight:800;font-size:.95rem;text-align:center;letter-spacing:.12em;margin-bottom:12px}
+.teclas{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tecla{
+  min-height:56px;background:#111;color:#fff;font-family:var(--f-botao);font-size:1.7rem;font-weight:800;
+  border:2px solid #000;border-radius:8px;box-shadow:0 5px 0 #000,inset 0 1px 0 #555;cursor:pointer;touch-action:manipulation;
+}
+.tecla:active{transform:translateY(4px);box-shadow:0 1px 0 #000}
+.tecla-zero{grid-column:2}
+.teclas-acao{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.tecla-acao{min-height:52px;font-size:1.05rem;color:#111;border-radius:6px;letter-spacing:.02em}
+.tecla-branco{background:#f5f5f5}
+.tecla-corrige{background:#f0812a}
+.tecla-confirma{background:#2f9e44;grid-column:1/-1;min-height:64px;font-size:1.25rem}
+@media (min-width:420px){.teclas-acao{grid-template-columns:1fr 1fr 1.3fr}.tecla-confirma{grid-column:auto}}
+.dica{margin:16px 0 0;background:#fff;border:3px solid var(--ink);border-radius:12px;box-shadow:4px 4px 0 var(--ink);padding:12px 14px;font-weight:700;text-align:center}
+.boletim{
+  margin:22px auto 0;max-width:380px;background:#fff;color:#111;font-family:var(--f-mono);font-size:.95rem;line-height:1.5;
+  padding:16px 16px 22px;border:2px solid #999;box-shadow:5px 5px 0 rgba(0,0,0,.6);
+  -webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 10px) no-repeat, radial-gradient(circle 6px at 8px 100%,#0000 98%,#000) bottom left/16px 11px repeat-x;
+          mask:linear-gradient(#000 0 0) top/100% calc(100% - 10px) no-repeat, radial-gradient(circle 6px at 8px 100%,#0000 98%,#000) bottom left/16px 11px repeat-x;
+  transform-origin:top center;animation:imprime 1s ease-out both;
+}
+@keyframes imprime{0%{transform:scaleY(0);opacity:0}100%{transform:scaleY(1);opacity:1}}
+.boletim h3{margin:0 0 4px;text-align:center;font-size:1.05rem}
+.boletim p{margin:0}
+.boletim .linha{border-top:2px dashed #888;margin:8px 0}
+.boletim .resumo{font-weight:700;text-align:center;background:#f0f0f0;padding:6px;margin:6px 0}
+.boletim .eleita{text-align:center;font-weight:700;font-size:1.1rem;margin-top:8px}
+
+/* ---------- Cadeado ---------- */
+.card-cadeado{text-align:center;background:#fff;transition:opacity .6s ease,transform .6s ease}
+.card-cadeado.sumindo{opacity:0;transform:scale(.85) rotate(-3deg)}
+.cadeado-icone{font-size:4rem;line-height:1;display:inline-block;margin-bottom:8px}
+.cadeado-icone.abrindo{animation:destrava .7s cubic-bezier(.3,1.8,.5,1)}
+@keyframes destrava{0%{transform:scale(1)}40%{transform:scale(1.4) rotate(-12deg)}100%{transform:scale(1) rotate(0)}}
+.card-cadeado p{font-size:1.15rem;font-weight:700;margin:0 0 14px}
+
+/* ---------- Vídeos ---------- */
+.video-card{margin-bottom:30px;padding:14px 12px 16px;position:relative}
+.video-card .adesivo{--r:-1.5deg;margin:-30px 0 14px 4px;max-width:calc(100% - 8px);font-size:1rem;line-height:1.3}
+.video-card:nth-child(even) .adesivo{--r:1.5deg;background:var(--red);color:#fff}
+.video-moldura{background:#000;border:4px solid var(--ink);border-radius:12px;overflow:hidden;display:grid;place-items:center}
+.video-moldura video{display:block;width:100%;height:auto;max-height:75vh;max-height:75svh;aspect-ratio:var(--ar,16/9);object-fit:contain;background:#000}
+.video-falta{padding:28px 16px;text-align:center;background:#fff;color:var(--ink);width:100%}
+.video-falta .grande{font-size:3rem;display:block;line-height:1;margin-bottom:8px}
+.video-falta p{margin:0;font-weight:700}
+.legenda{margin:10px 0 0;font-style:italic;text-align:center;color:#444}
+.reacoes{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
+.reacoes .btn{background:#fff;font-size:1rem;padding:.5em .9em}
+
+/* ---------- Presente ---------- */
+.card-presente{text-align:center;position:relative;background:linear-gradient(180deg,var(--cream),#fff1cc)}
+.card-presente.balanca{animation:treme .45s linear 1}
+.card-presente .adesivo{--r:-2deg;font-size:1.2rem;background:var(--red);color:#fff}
+.palco-caixa{display:grid;place-items:center;padding:54px 0 16px;min-height:290px}
+.caixa{
+  position:relative;width:min(240px,64vw);aspect-ratio:1/.9;background:none;border:0;padding:0;cursor:pointer;
+  animation:balancaCaixa 3.4s ease-in-out infinite;transform-origin:50% 100%;border-radius:12px;
+}
+@keyframes balancaCaixa{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
+.caixa.tremendo{animation:tremeForte .1s linear infinite}
+.caixa.espiando{animation:espia .4s ease}
+@keyframes espia{0%,100%{transform:rotate(0)}25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+@keyframes treme{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@keyframes tremeForte{0%{transform:translate(0,0) rotate(0)}25%{transform:translate(-4px,2px) rotate(-3deg)}50%{transform:translate(3px,-2px) rotate(2deg)}75%{transform:translate(-2px,-1px) rotate(-2deg)}100%{transform:translate(0,0) rotate(0)}}
+.caixa-corpo{position:absolute;left:7%;right:7%;bottom:0;height:70%;background:linear-gradient(135deg,var(--gold-light),var(--gold) 45%,var(--gold-dark));border:4px solid var(--ink);border-radius:6px;box-shadow:6px 6px 0 var(--ink)}
+.caixa-corpo::before,.caixa-tampa::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:18%;transform:translateX(-50%);background:var(--red);border-inline:3px solid var(--ink)}
+.caixa-tampa{position:absolute;left:0;right:0;top:12%;height:22%;z-index:2;background:linear-gradient(135deg,#fff3b0,var(--gold) 50%,var(--gold-dark));border:4px solid var(--ink);border-radius:6px;box-shadow:4px 4px 0 var(--ink);transition:transform .8s cubic-bezier(.3,1.5,.5,1)}
+.laco{position:absolute;left:50%;bottom:78%;transform:translateX(-50%);font-size:3.4rem;line-height:1}
+.caixa-selo{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);z-index:1;width:68px;height:68px;display:grid;place-items:center;font-size:2.3rem;background:#fff;border:3px solid var(--ink);border-radius:50%;box-shadow:3px 3px 0 var(--ink)}
+.caixa.aberta .caixa-tampa{transform:translate(-18%,-95%) rotate(-28deg)}
+.caixa.aberta .caixa-selo{animation:none}
+.caixa-brilho{position:absolute;left:50%;top:34%;width:10px;height:10px;transform:translateX(-50%);border-radius:50%;box-shadow:0 0 70px 50px rgba(255,230,120,.85);opacity:0;transition:opacity .6s;pointer-events:none}
+.caixa.aberta .caixa-brilho{opacity:1}
+.timer{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:6px 0 14px}
+.timer div{background:var(--ink);color:#fff;border-radius:12px;padding:10px 2px 8px;border:3px solid var(--ink);box-shadow:3px 3px 0 var(--red)}
+.timer b{display:block;font-family:var(--f-titulo);font-weight:400;font-size:clamp(2rem,10vw,2.8rem);line-height:1;letter-spacing:.04em;color:var(--gold)}
+.timer span{font-size:1rem;font-weight:700}
+.presente-texto{font-weight:700;margin:0 0 16px;font-size:1.08rem}
+.presente-acoes{display:flex;flex-direction:column;align-items:center;gap:12px}
+.form-senha{width:100%;max-width:360px;margin:6px auto 0;text-align:left;background:#fff;border:3px solid var(--ink);border-radius:14px;padding:14px;box-shadow:4px 4px 0 var(--ink)}
+.form-senha label{display:block;font-weight:800;margin-bottom:6px}
+.campo-linha{display:flex;gap:8px}
+.form-senha input{flex:1;min-width:0;min-height:50px;font-size:1.1rem;font-family:var(--f-mono);padding:8px 12px;border:3px solid var(--ink);border-radius:10px;background:var(--cream)}
+.presente-msg{min-height:1.5em;margin:12px 0 0;font-weight:800;color:var(--red-dark)}
+
+/* ---------- Overlays: contagem e cartão do presente ---------- */
+.contagem-overlay{position:fixed;inset:0;z-index:96;display:grid;place-items:center;background:rgba(5,25,15,.72);padding:20px;text-align:center}
+.contagem-overlay .verificando{font-family:var(--f-botao);font-weight:900;font-size:clamp(1.5rem,7vw,2.4rem);color:#fff;text-shadow:3px 3px 0 var(--ink);animation:pulsa 1s ease-in-out infinite}
+.contagem-overlay .numero{font-family:var(--f-titulo);font-size:min(55vw,15rem);line-height:1;color:var(--gold);text-shadow:8px 8px 0 var(--ink),-3px -3px 0 var(--ink),3px -3px 0 var(--ink),-3px 3px 0 var(--ink);animation:zoomNum .8s ease-out both}
+@keyframes zoomNum{0%{transform:scale(2.2);opacity:0}30%{transform:scale(1);opacity:1}100%{transform:scale(.85);opacity:.9}}
+.modal{position:fixed;inset:0;z-index:97;background:rgba(8,30,18,.88);overflow-y:auto;-webkit-overflow-scrolling:touch;
+  padding:calc(20px + var(--sat)) calc(14px + var(--sar)) calc(20px + var(--sab)) calc(14px + var(--sal));display:flex;align-items:flex-start;justify-content:center}
+.modal-cartao{position:relative;margin:auto;width:100%;max-width:520px;background:var(--cream);border:5px solid var(--ink);border-radius:20px;box-shadow:10px 10px 0 var(--gold);padding:28px 18px 22px;text-align:center;animation:pop .6s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes pop{0%{transform:scale(.4) rotate(-6deg);opacity:0}100%{transform:scale(1) rotate(0);opacity:1}}
+.modal-fechar{position:absolute;top:8px;right:8px;width:48px;height:48px;border-radius:50%;border:3px solid var(--ink);background:#fff;font-size:1.4rem;font-weight:900;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+.pres-titulo{margin:6px 40px 10px;font-family:var(--f-titulo);font-weight:400;font-size:clamp(1.9rem,8vw,2.6rem);line-height:1.05;color:var(--red);text-shadow:2px 2px 0 var(--ink)}
+.pres-nome{display:inline-block;margin:6px 0 14px;font-family:var(--f-botao);font-weight:900;font-size:clamp(1.6rem,7.5vw,2.3rem);line-height:1.15;background:var(--gold);border:4px solid var(--ink);border-radius:12px;padding:.2em .6em;box-shadow:5px 5px 0 var(--ink);transform:rotate(-2deg);overflow-wrap:anywhere}
+.pres-desc{font-size:1.12rem;margin:0 0 14px;white-space:pre-line}
+.pres-foto{margin:0 auto 16px;max-width:320px;border:4px solid var(--ink);border-radius:12px;overflow:hidden;box-shadow:5px 5px 0 var(--ink);background:#fff}
+.pres-foto img{width:100%;height:auto}
+.pres-codigo{margin:0 0 16px;background:#fff;border:3px dashed var(--ink);border-radius:12px;padding:12px}
+.pres-codigo code{display:block;font-family:var(--f-mono);font-size:1.2rem;font-weight:700;word-break:break-all;margin:6px 0 10px}
+.pres-frase{font-size:1.15rem;font-weight:700;font-style:italic;margin:4px 0 18px;white-space:pre-line}
+
+/* ---------- Mudo / toasts / rodapé ---------- */
+.btn-mudo{position:fixed;z-index:60;right:calc(14px + var(--sar));bottom:calc(14px + var(--sab));width:58px;height:58px;border-radius:50%;border:3px solid var(--ink);background:var(--gold);font-size:1.6rem;cursor:pointer;box-shadow:4px 4px 0 var(--ink);display:grid;place-items:center}
+.btn-mudo:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.btn-mudo[aria-pressed="true"]{background:#fff}
+.toasts{position:fixed;z-index:105;left:0;right:0;top:calc(var(--ticker-h) + var(--sat) + 10px);display:flex;flex-direction:column;align-items:center;gap:8px;padding:0 12px;pointer-events:none}
+.toast{max-width:min(460px,100%);background:var(--ink);color:#fff;font-weight:800;font-size:1.05rem;line-height:1.35;padding:12px 16px;border:3px solid #fff;border-radius:14px;box-shadow:4px 4px 0 var(--red);text-align:center;animation:toastIn .35s cubic-bezier(.3,1.6,.5,1) both}
+.toast.tribunal{background:var(--red);box-shadow:4px 4px 0 var(--ink);border-color:var(--ink)}
+.toast.ouro{background:var(--gold);color:var(--ink);border-color:var(--ink);box-shadow:4px 4px 0 var(--ink)}
+.toast.sai{animation:toastOut .35s ease forwards}
+@keyframes toastIn{0%{transform:translateY(-20px) scale(.9);opacity:0}100%{transform:none;opacity:1}}
+@keyframes toastOut{to{transform:translateY(-14px);opacity:0}}
+/* ---------- Botões de zoeira / pesquisa / checagem ---------- */
+.botoes-zoeira{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:22px}
+.botoes-zoeira .btn-proibido{margin-top:0}
+.btn-l{background:var(--gold);font-size:1.2rem;transform:rotate(2deg)}
+.btn-l:active{transform:rotate(2deg) translate(3px,3px)}
+.btn-l.acenando{animation:aceno .6s ease}
+@keyframes aceno{0%,100%{transform:rotate(2deg)}25%{transform:rotate(-12deg) scale(1.1)}60%{transform:rotate(12deg) scale(1.1)}}
+.pesquisa{padding:18px 16px}
+.pesquisa-destaque{text-align:center;margin-bottom:16px}
+.pesquisa-destaque b{display:block;font-family:var(--f-titulo);font-weight:400;font-size:clamp(4rem,22vw,6rem);line-height:1;color:var(--red);text-shadow:4px 4px 0 var(--ink)}
+.pesquisa-destaque span{display:block;font-weight:800;margin-top:6px}
+.pesquisa-barras{display:grid;gap:12px}
+.barra-pesq-topo{display:flex;justify-content:space-between;font-weight:800;margin-bottom:4px}
+.barra-pesq{height:26px;background:#fff;border:3px solid var(--ink);border-radius:8px;overflow:hidden}
+.barra-pesq i{display:block;height:100%;width:0;background:var(--green-light);border-right:3px solid var(--ink);transition:width 1.6s cubic-bezier(.2,.8,.3,1)}
+.barra-pesq i.zero{border-right:0}
+.pesquisa-barras > div:nth-child(2) .barra-pesq i{background:var(--gold)}
+.pesquisa-fonte{margin:14px 0 0;font-size:1rem;font-style:italic;color:#444}
+.checagem-instrucao{color:#fff;font-weight:700;text-align:center;margin:-6px 0 14px}
+.checagem-lista{display:grid;gap:14px}
+.fato{position:relative;display:block;width:100%;text-align:left;background:var(--cream);border:4px solid var(--ink);border-radius:16px;box-shadow:6px 6px 0 var(--ink);padding:16px 16px 16px 16px;font-family:var(--f-texto);font-weight:800;font-size:1.08rem;cursor:pointer;min-height:64px;overflow:hidden}
+.fato:active{transform:translate(3px,3px);box-shadow:3px 3px 0 var(--ink)}
+.fato .dica-toque{display:block;font-weight:600;font-size:.95rem;color:#666;margin-top:4px}
+.fato .selo{display:none;margin-top:10px;font-family:var(--f-botao);font-weight:900;font-size:1.15rem;letter-spacing:.03em;padding:.25em .6em;border:4px double currentColor;border-radius:10px;transform:rotate(-4deg);width:fit-content;animation:carimbaSelo .45s cubic-bezier(.3,1.8,.5,1) both}
+@keyframes carimbaSelo{0%{transform:rotate(-4deg) scale(2.2);opacity:0}100%{transform:rotate(-4deg) scale(1);opacity:1}}
+.fato.revelado .selo{display:block}
+.fato.revelado .dica-toque{display:none}
+.fato.verdade .selo{color:var(--green)}
+.fato.fake .selo{color:var(--red)}
+.fato.apuracao .selo{color:#a26b00}
+
+/* ---------- Movimento reduzido ---------- */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  .ticker-trilho{animation:none!important}
+  .ticker-janela{overflow-x:auto}
+  .neve{display:none}
+}
+</style>
+</head>
+<body class="travado">
+
+<!-- ================= 1) TELA DE BLOQUEIO ================= -->
+<div id="bloqueio" class="bloqueio" role="dialog" aria-modal="true" aria-labelledby="bloqTitulo">
+  <div class="fita fita-topo" aria-hidden="true"></div>
+  <div class="bloqueio-conteudo">
+    <div class="sirene" aria-hidden="true">🚨</div>
+    <h2 id="bloqTitulo" class="bloq-titulo">🎄 ALERTA DE NATAL: 25/12</h2>
+    <p class="bloq-sub" id="bloqSub"></p>
+    <div class="terminal" id="scanner" role="log" aria-label="Scanner natalino"></div>
+    <button type="button" id="btnSouEu" class="btn btn-grande pulsa">Sou eu! (e aceito o presente)</button>
+    <div class="fuga-zona" id="fugaZona">
+      <button type="button" id="btnNaoSou" class="btn btn-fuga">Não sou eu 🙄</button>
+    </div>
+  </div>
+  <div class="fita fita-base" aria-hidden="true"></div>
+</div>
+
+<!-- Letreiro URGENTE (fixo no topo) -->
+<div class="ticker" id="ticker" role="region" aria-label="Manchetes urgentes">
+  <span class="ticker-tag">URGENTE</span>
+  <div class="ticker-janela"><div class="ticker-trilho" id="tickerTrilho"></div></div>
+</div>
+
+<div id="neve" class="neve" aria-hidden="true"></div>
+
+<main id="principal" inert aria-hidden="true">
+
+  <!-- ================= 2) ABERTURA ================= -->
+  <header class="secao card abertura" id="inicio">
+    <div class="adesivos-linha">
+      <span class="adesivo" style="--r:-4deg">NATAL 2026</span>
+      <span class="adesivo" style="--r:3deg;background:#fff">COM AMOR 💌</span>
+    </div>
+    <h1 class="feliz" id="tituloPrincipal" tabindex="-1">
+      <span class="feliz-linha">FELIZ NATAL,</span>
+      <span class="nome-adesivo" id="nomeDestaque"></span>
+    </h1>
+    <div class="adesivos-linha">
+      <span class="adesivo" style="--r:-2deg;background:var(--green-light)" id="adesivoConfirma">13 CONFIRMA</span>
+    </div>
+    <p class="instrucao">Toque nos apelidos oficiais 👇</p>
+    <div class="apelidos" id="apelidos"></div>
+
+    <div class="card carregando" id="carregando">
+      <p class="carregando-txt" id="carregandoTxt" aria-live="polite">CARREGANDO PRESENTE... 0%</p>
+      <div class="barra" id="barra" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Carregando presente">
+        <div class="barra-fill" id="barraFill"></div>
+      </div>
+      <div class="erro-msg" id="erroMsg" hidden>
+        ERRO 404: amor grande demais pra caber na barra. Contate o suporte do coração.
+        <div><button type="button" class="btn btn-sec" id="btnSuporte">📞 Suporte do coração</button></div>
+      </div>
+    </div>
+
+    <div class="botoes-zoeira">
+      <button type="button" class="btn btn-proibido" id="btnNaoClique">🚫 NÃO CLIQUE AQUI</button>
+      <button type="button" class="btn btn-l" id="btnFazL">✋ FAZ O L</button>
+    </div>
+  </header>
+
+  <!-- ================= 3) FICHA DA CANDIDATA ================= -->
+  <section class="secao" id="campanha" aria-labelledby="tituloCampanha">
+    <h2 class="titulo-secao" id="tituloCampanha">📢 CAMPANHA OFICIAL</h2>
+    <article class="card dossie">
+      <div class="dossie-topo"><span id="dossieNumero">CANDIDATURA Nº 13</span><span class="oficial">📢 OFICIAL</span></div>
+      <div class="dossie-corpo">
+        <div class="carimbo" aria-hidden="true">PATROA<br>APROVADA</div>
+        <figure class="santinho" style="margin-top:6px">
+          <div class="foto-moldura" id="fotoFicha"></div>
+          <figcaption class="placa" id="placaNumero">Nº 13</figcaption>
+        </figure>
+        <p class="sr-only">Carimbo: PATROA APROVADA</p>
+        <dl class="ficha" id="ficha"></dl>
+
+        <h3 class="subtitulo">🏆 FEITOS HISTÓRICOS</h3>
+        <ul class="lista" id="feitos"></ul>
+
+        <h3 class="subtitulo">📜 PLANO DE GOVERNO 2027</h3>
+        <ul class="lista lista-plano" id="plano"></ul>
+
+        <div class="bilhete">
+          <p class="bilhete-titulo">💛 Mensagem do coração</p>
+          <span id="mensagem"></span>
+          <span class="assinatura" id="assinatura"></span>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ================= PESQUISA + CHECAGEM (zoeira extra) ================= -->
+  <section class="secao" id="pesquisa" aria-labelledby="tituloPesquisa">
+    <h2 class="titulo-secao" id="tituloPesquisa"></h2>
+    <div class="card pesquisa">
+      <div class="pesquisa-destaque"><b id="pesquisaDestaque"></b><span id="pesquisaDestaqueTexto"></span></div>
+      <div class="pesquisa-barras" id="pesquisaBarras"></div>
+      <p class="pesquisa-fonte" id="pesquisaFonte"></p>
+    </div>
+  </section>
+
+  <section class="secao" id="checagem" aria-labelledby="tituloChecagem">
+    <h2 class="titulo-secao" id="tituloChecagem">🔎 CHECAGEM DE FATOS</h2>
+    <p class="checagem-instrucao">Toque em cada afirmação pra ver o veredito da Agência de Checagem da Família 👇</p>
+    <div class="checagem-lista" id="checagemLista"></div>
+  </section>
+
+  <!-- ================= 4) URNA ELETRÔNICA ================= -->
+  <section class="secao" id="votacao" aria-labelledby="tituloUrna">
+    <h2 class="titulo-secao" id="tituloUrna">🗳️ Eleição pra Patroa do Ano</h2>
+    <div class="urna" id="urna">
+      <div class="urna-tela" id="urnaTela" aria-live="polite" aria-atomic="true"></div>
+      <div class="urna-teclado">
+        <div class="urna-marca">JUSTIÇA NATALINA 🎄</div>
+        <div class="teclas" role="group" aria-label="Teclado numérico da urna" id="teclas"></div>
+        <div class="teclas-acao">
+          <button type="button" class="tecla tecla-acao tecla-branco" id="btnBranco">BRANCO</button>
+          <button type="button" class="tecla tecla-acao tecla-corrige" id="btnCorrige">CORRIGE</button>
+          <button type="button" class="tecla tecla-acao tecla-confirma" id="btnConfirma">CONFIRMA</button>
+        </div>
+      </div>
+    </div>
+    <p class="dica" id="dica"></p>
+    <div class="boletim" id="boletim" hidden></div>
+  </section>
+
+  <!-- ================= 5) CADEADO ================= -->
+  <section class="secao" id="cadeado">
+    <div class="card card-cadeado" id="cardCadeado">
+      <div class="cadeado-icone" id="cadeadoIcone" aria-hidden="true">🔒</div>
+      <p>🔒 CONTEÚDO BLOQUEADO: pronunciamento e presente, só depois de votar certo</p>
+      <a href="#votacao" class="btn btn-sec">🗳️ Ir pra urna</a>
+    </div>
+  </section>
+
+  <!-- ================= 6) VÍDEOS ================= -->
+  <section class="secao" id="recados" aria-labelledby="tituloRecados" hidden>
+    <h2 class="titulo-secao" id="tituloRecados">📺 Pronunciamento liberado</h2>
+    <div id="listaVideos"></div>
+  </section>
+
+  <!-- ================= 7) O PRESENTE ================= -->
+  <section class="secao" id="presente" aria-labelledby="tituloPresente" hidden>
+    <h2 class="titulo-secao" id="tituloPresente">🎁 O Presente</h2>
+    <div class="card card-presente" id="cardPresente">
+      <span class="adesivo">CAIXA PRESIDENCIAL</span>
+      <div class="palco-caixa">
+        <button type="button" class="caixa" id="caixa" aria-label="Caixa Presidencial">
+          <span class="caixa-brilho" aria-hidden="true"></span>
+          <span class="caixa-tampa" aria-hidden="true"><span class="laco">🎀</span></span>
+          <span class="caixa-corpo" aria-hidden="true"></span>
+          <span class="caixa-selo" id="caixaSelo" aria-hidden="true">🔒</span>
+        </button>
+      </div>
+      <div class="timer" id="timer" role="timer" aria-label="Tempo até a virada do Natal">
+        <div><b id="tDias">00</b><span>dias</span></div>
+        <div><b id="tHoras">00</b><span>horas</span></div>
+        <div><b id="tMin">00</b><span>min</span></div>
+        <div><b id="tSeg">00</b><span>seg</span></div>
+      </div>
+      <p class="presente-texto" id="presenteTexto"></p>
+      <div class="presente-acoes">
+        <button type="button" class="btn btn-grande" id="btnAbrir" hidden>🎁 Abrir a caixa!</button>
+        <button type="button" class="btn btn-sec" id="btnTenhoSenha" aria-expanded="false" aria-controls="formSenha">🔑 Tenho a senha (abrir antes)</button>
+        <form class="form-senha" id="formSenha" hidden autocomplete="off">
+          <label for="campoSenha">Senha secreta</label>
+          <div class="campo-linha">
+            <input id="campoSenha" name="senha-presente" type="password" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go">
+            <button type="submit" class="btn">Abrir</button>
+          </div>
+        </form>
+      </div>
+      <p class="presente-msg" id="presenteMsg" aria-live="polite"></p>
+    </div>
+  </section>
+
+</main>
+
+<button type="button" id="btnMudo" class="btn-mudo" aria-label="Silenciar música" aria-pressed="false" hidden>🎵</button>
+<div id="toasts" class="toasts" aria-live="polite"></div>
+<canvas id="confete" class="confete" aria-hidden="true"></canvas>
+<div id="flash" class="flash" aria-hidden="true"></div>
+<div id="contagem" class="contagem-overlay" aria-live="assertive" hidden></div>
+
+<div id="modalPresente" class="modal" role="dialog" aria-modal="true" aria-labelledby="presTitulo" hidden>
+  <div class="modal-cartao">
+    <button type="button" class="modal-fechar" id="modalFechar" aria-label="Fechar">✕</button>
+    <h2 class="pres-titulo" id="presTitulo"></h2>
+    <div class="pres-nome" id="presNome"></div>
+    <p class="pres-desc" id="presDesc"></p>
+    <figure class="pres-foto" id="presFoto" hidden></figure>
+    <div class="pres-codigo" id="presCodigo" hidden>
+      <strong>Código:</strong>
+      <code id="presCodigoTxt"></code>
+      <button type="button" class="btn btn-sec" id="btnCopiar">📋 Copiar código</button>
+    </div>
+    <p class="pres-frase" id="presFrase"></p>
+    <button type="button" class="btn btn-grande" id="modalOk">Te amo! ❤️</button>
+  </div>
+</div>
+
+<noscript><p style="position:fixed;inset:auto 0 0 0;z-index:200;background:#fff;padding:16px;text-align:center;font-weight:800">Ative o JavaScript para abrir o presente 🎄</p></noscript>
+
+<script>
+/* =====================================================================
+   ✏️ CONFIG — TUDO O QUE VOCÊ PODE EDITAR ESTÁ AQUI
+   Troque os textos entre aspas. Cuidado para não apagar as vírgulas.
+   ===================================================================== */
+const CONFIG = {
+
+  // ---------- QUEM É ELA ----------
+  nomeCompleto: "JANAINA PRESTES DE OLIVEIRA",   // ✏️ TROQUE pelo nome completo dela (aparece na ficha)
+  nomeDestaque: "JANA",              // ✏️ nome grande no adesivo da abertura e na urna
+  subtituloBloqueio: "Jana",              // nome em destaque na tela de bloqueio
+  akaBloqueio: "(aka Dona Jana / Janita / mamãe / patroa / boss)",
+
+  // Apelidos = botões da abertura. "toast" = mensagem que aparece ao tocar.
+  apelidos: [
+    { nome: "Dona Jana", toast: "Dona Jana na área. Respeitem 🎄" },
+    { nome: "Jana",      toast: "Jana: nome curto, coração gigante 💛" },
+    { nome: "Mamãe",     toast: "Mamãe detectada: abraço liberado 🤗" },
+    { nome: "Janita",    toast: "Janita é apelido de quem é muito amada 🥰" },
+    { nome: "Patroa",    toast: "Patroa aprovou ✅" },
+    { nome: "Boss",      toast: "Chefia reconhecida 👑" }
+  ],
+
+  // ---------- CAMPANHA ----------
+  numero: "13",                                   // ⭐ número certo na urna (o número do coração dela)
+  numeroLegenda: "o número do coração ⭐",         // aparece na ficha ao lado do número
+  dica: "💡 Dica: é o número do coração dela ⭐ (e 22 aqui não 🚫)",
+
+  // Números com reação especial na urna:
+  //  tipo "barrado" = tela vermelha, vibra e NÃO deixa confirmar
+  //  tipo "aviso"   = tela amarela; ao confirmar mostra o toast e recomeça
+  numerosEspeciais: {
+    "22": {
+      tipo: "barrado",
+      tela: "22?? AQUI NÃO! 🙅‍♀️",
+      texto: "Esse número foi barrado na portaria da ceia. Aperte CORRIGE.",
+      toast: "🚫 22 aqui não! Nessa casa ele não entra nem no amigo secreto 😤",
+      toastConfirma: "🚫 Voto no 22 RECUSADO pela Patroa. Nem tenta 😂"
+    },
+    "25": {
+      tipo: "aviso",
+      tela: "25 É O DIA DO NATAL 🎄",
+      texto: "Lindo, mas não é candidato! A Patroa vota no número do coração ⭐",
+      toastConfirma: "🎄 25 é o dia da festa, não da candidata! Tenta o número do coração ⭐"
+    },
+    "24": {
+      tipo: "aviso",
+      tela: "24?? É SÓ A VÉSPERA! 🎅",
+      texto: "O Tribunal do Natal não aceita véspera. Tente o número do coração ⭐",
+      toastConfirma: "⚖️ TRIBUNAL DO NATAL: véspera não vota! 🎅"
+    }
+  },
+
+  partidoSigla: "PPQM",
+  partidoNome: "Partido das Patroas que Mandam e Ninguém Contesta",
+  cargo: "MÃE E PATROA DO ANO",
+  slogan: "Quanto custou?",
+  periculosidade: "Variável no estresse, altíssima no volante.",
+  // Linhas extras da ficha (rótulo, texto)
+  fichaExtras: [
+    ["Ficha limpa?", "Limpíssima (as multas estão sendo contestadas 🚗💨)"],
+    ["Bens declarados", "1 coração gigante, 1 agenda lotada e 0 feriados livres"],
+    ["Vice", "O cafezinho ☕"]
+  ],
+
+  feitos: [
+    "Ajudar todo mundo, até quem não merece",
+    "Não parar quieta nem aos domingos",
+    "Querer saber de tudo antes de todo mundo",
+    "Trabalhar mais que o relógio",
+    "Fazer o L em todas as fotos ✋"
+  ],
+
+  planoDeGoverno: [
+    { promessa: "Respeitar o limite de velocidade: zero multas em 2027", nota: "promessa polêmica, o TSE desconfia 🚗💨" },
+    { promessa: "Descansar pelo menos 1 dia na semana",                  nota: "promessa ainda mais polêmica 😴" },
+    { promessa: "Parar de ajudar quem não merece",                       nota: "impossível, já tentamos 🤷" }
+  ],
+
+  // ✏️✏️✏️ MENSAGEM DO CORAÇÃO — TROQUE ESTE RASCUNHO PELO SEU TEXTO ✏️✏️✏️
+  // (pode quebrar linha normalmente entre as crases ` `)
+  mensagem: `Mãe, você é a pessoa que segura o mundo de todo mundo, inclusive o meu, sem nunca pedir nada em troca.
+
+Você ajuda, trabalha, resolve, corre (às vezes rápido demais 😅) e ainda arruma tempo pra amar a gente desse jeito enorme.
+
+Neste Natal eu só queria que você parasse um pouquinho pra receber de volta um tiquinho do tanto que você dá. Meu voto é seu, hoje e sempre.`,
+  assinatura: "— Com amor, de quem você mais atura 💌",
+
+  // ---------- LETREIRO "URGENTE" ----------
+  manchetes: [
+    "Boss mantém o cargo pelo 25º ano consecutivo",
+    "Dona Jana segue sem concorrentes",
+    "Janita promete zero multas em 2027 e a sociedade duvida",
+    "Fontes confirmam: ela não parou nem hoje",
+    "Pesquisa: 100% dos filhos votam na mãe",
+    "Dona Jana confirma: 13 é número de respeito nessa casa ⭐",
+    "Patroa faz o L até na foto da ceia ✋",
+    "22 é barrado na portaria da ceia 🚫",
+    "13 CONFIRMA ✅",
+    "Aprovação da Patroa bate 113% e institutos não sabem explicar 📊",
+    "Radar da rodovia pede trégua para as festas 🚗💨",
+    "Papai Noel pede autorização da Boss pra descer pela chaminé 🎅",
+    "Peru da ceia já foi aprovado em primeira votação 🦃",
+    "Oposição segue sem candidato: ninguém teve coragem 😂"
+  ],
+
+  // ---------- PESQUISA DE APROVAÇÃO ----------
+  pesquisa: {
+    titulo: "📊 PESQUISA DE APROVAÇÃO",
+    destaque: "113%",
+    destaqueTexto: "de aprovação (sim, passou de 100%. A pesquisa é nossa.)",
+    itens: [
+      { rotulo: "Ótima",       valor: 87 },
+      { rotulo: "Maravilhosa", valor: 13 },
+      { rotulo: "Ruim",        valor: 0 },
+      { rotulo: "Não sabe",    valor: 0 }
+    ],
+    fonte: "Instituto DataFilhos • margem de erro: zero • os 22% que discordaram foram barrados na portaria 🚫"
+  },
+
+  // ---------- CHECAGEM DE FATOS (toque para revelar) ----------
+  // tipo: "verdade" (verde), "fake" (vermelho) ou "apuracao" (amarelo)
+  checagem: [
+    { frase: "Jana descansou um domingo inteiro em 2026",       veredito: "FAKE NEWS ❌",                   tipo: "fake" },
+    { frase: "Ela vai mudar o cabelo semana que vem",    veredito: "VERDADE ✅",                     tipo: "verdade" },
+    { frase: "Ela respeitou todos os limites de velocidade em 2026", veredito: "EM APURAÇÃO 🔍 (o radar discorda)", tipo: "apuracao" },
+    { frase: "Ela ajuda até quem não merece",                        veredito: "VERDADE ✅",                     tipo: "verdade" },
+    { frase: "O 22 foi convidado pra ceia",                          veredito: "FAKE NEWS ❌",                   tipo: "fake" },
+    { frase: "Ela é a melhor mãe do mundo",                          veredito: "VERDADE ABSOLUTA 💖",            tipo: "verdade" }
+  ],
+
+  // Botão "FAZ O L" da abertura (não repete a mesma em seguida)
+  mensagensL: [
+    "L feito com sucesso ✋",
+    "Fez o L até no Natal ✋🎄",
+    "L registrado em cartório ✋📜",
+    "Esse L foi tão bonito que o Papai Noel fez também 🎅✋",
+    "Mais um L pra conta da Patroa ✋⭐"
+  ],
+
+  // ---------- ARQUIVOS (mesma pasta do index.html) ----------
+  fotoFicha: "janatal.png",   // foto do santinho (se faltar, aparece o emoji)
+  fotoUrna: "presidentajana.png",     // foto que aparece na tela da urna
+  emojiSemFoto: "🤶",
+
+  // 🎵 MÚSICA DE FUNDO
+  // Se existir um musica.mp3 na pasta, ele toca. Se NÃO existir, o site toca sozinho uma
+  // musiquinha de Natal de caixinha de música (Jingle Bells / We Wish You a Merry Christmas,
+  // melodias de domínio público), sem precisar de arquivo nenhum.
+  musica: {
+    arquivo: "musica.mp3",       // deixe "" para usar sempre a caixinha de música embutida
+    volume: 0.08,                // volume do mp3 (0 a 1) — bem baixinho
+    volumeComVideo: 0.02,        // volume do mp3 enquanto o vídeo toca
+    volumeCaixinha: 0.05,        // volume da caixinha de música embutida (0 a 1) — bem baixinho
+    volumeCaixinhaComVideo: 0.01
+  },
+
+  // 📺 VÍDEO (um só). Para voltar a ter mais vídeos, é só adicionar outra linha igual.
+  videos: [
+    { arquivo: "lulavideo.mp4", etiqueta: "📺 PRONUNCIAMENTO ESPECIAL pra Jana", legenda: "(pronunciamento de mentirinha, feito com carinho)" }
+  ],
+  // Botões embaixo do vídeo
+  reacoes: [
+    { texto: "😭 Chorei",   msgs: ["Pode chorar, é Natal 🥹", "Lencinho oficial entregue 🤧"], emojis: ["💧", "🥹"] },
+    { texto: "🔁 De novo",  msgs: ["Replay autorizado pela Patroa 🔁"], replay: true },
+    { texto: "✋ Fiz o L",   msgs: ["L homologado pelo Tribunal do Natal ✋", "Fez o L até no Natal ✋🎄"], emojis: ["✋", "⭐"] },
+    { texto: "❤️ Te amo",   msgs: ["Te amo mais! ❤️", "Amor recebido e devolvido em dobro 💞"], emojis: ["❤️", "💖", "💛"] }
+  ],
+
+  // ---------- O PRESENTE ----------
+  presente: {
+    // Quando a caixa destrava sozinha (horário de Brasília = -03:00). Usa o relógio do aparelho.
+    liberaEm: "2026-12-25T00:00:00-03:00",
+
+    titulo: "🎉 A PATROA MERECE!",            // ✏️ título comemorativo do cartão
+    nome: "PRESENTE SURPRESA",                // ✏️ NOME DO PRESENTE
+    descricao: "edite no CONFIG",             // ✏️ descrição do presente
+    foto: "presente.jpg",                     // foto opcional (se não existir, simplesmente não aparece)
+    frase: "Nenhum presente chega aos pés do que você faz pela gente todo santo dia. Mas este aqui vem com um abraço apertado junto. Te amo, mãe! 🎄💛", // ✏️ sua frase final
+
+    // Código opcional (só aparece se estiver preenchido).
+    // ⚠️ ATENÇÃO: NÃO coloque aqui o código REAL de um gift card/vale-presente!
+    // O site é público (GitHub Pages): qualquer pessoa pode ver o código-fonte e usar o código.
+    // Prefira algo como "Peça o código pra mim 😉" ou entregue o código real pessoalmente.
+    codigo: ""
+  },
+
+  // ---------- SENHA PARA ABRIR ANTES ----------
+  // A senha NÃO fica aqui: só o "hash" dela. Para trocar, abra o arquivo gerar-hash.html,
+  // digite a senha nova e cole aqui as linhas que ele gerar (substituindo as duas abaixo).
+  // (Maiúsculas e espaços não importam. A senha em si não está escrita em lugar nenhum do site.)
+  senha: {
+    salt: "10efd4b9754ea46dadbe51edb79ca43b",
+    hash: "c827ab94b2d576d4e61b2e71f5b38f855085a5817c029c9dc40176e4f90a3701"
+  },
+
+  // ---------- MENSAGENS DE ZOEIRA ----------
+  // Ao tocar na caixa ainda trancada (nunca repete a mesma em seguida)
+  mensagensCaixa: [
+    "Tentando espiar, né? 🕵️",
+    "Paciência é uma virtude, Boss",
+    "O Papai Noel está de olho 🎅",
+    "Sacudir não adianta, a família já testou 📦",
+    "Curiosidade registrada em ata 📝",
+    "Ainda não, Dona Jana! ⏳",
+    "Essa caixa tem mais segurança que cofre de banco 🔐",
+    "Volta na virada, chefia 🎄",
+    "Nem com 13 tentativas abre antes da hora ⭐"
+  ],
+  // Botão "NÃO CLIQUE AQUI" (a primeira é sempre a primeira; depois não repete)
+  mensagensNaoClique: [
+    "Você clicou, claro. Curiosa nível Boss 🕵️",
+    "De novo?! A curiosidade venceu mais uma vez 😂",
+    "Já disse que não tem nada aqui… ou tem? 👀",
+    "O detector de curiosidade explodiu 💥",
+    "Ok, você ganhou: aqui tem um abraço 🤗",
+    "Esse botão foi feito só pra você, sabíamos que ia clicar 💖",
+    "Patroa que é Patroa clica onde quiser 👑",
+    "Curiosa e com estrela no peito ⭐"
+  ]
+};
+
+/* =====================================================================
+   A PARTIR DAQUI É O CÓDIGO (não precisa mexer)
+   ===================================================================== */
+(function () {
+  'use strict';
+
+  const $ = (s, el) => (el || document).querySelector(s);
+  const REDUZIDO = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  /* ---------- localStorage seguro ---------- */
+  const PREFIXO = 'natalPatroa:';
+  function lsGet(k) { try { return window.localStorage.getItem(PREFIXO + k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { window.localStorage.setItem(PREFIXO + k, v); } catch (e) { /* sem armazenamento: tudo bem */ } }
+  function lsDel(k) { try { window.localStorage.removeItem(PREFIXO + k); } catch (e) { /* ok */ } }
+
+  /* ---------- Parâmetros ?reset e ?teste ---------- */
+  let params;
+  try { params = new URLSearchParams(window.location.search); } catch (e) { params = { has: () => false, delete: () => {}, toString: () => '' }; }
+  const MODO_TESTE = params.has('teste');
+  const FEZ_RESET = params.has('reset');
+  if (FEZ_RESET) {
+    ['votou', 'presenteLiberado', 'presenteAberto', 'mudo'].forEach(lsDel);
+    try {
+      params.delete('reset');
+      const q = params.toString();
+      history.replaceState(null, '', location.pathname + (q ? '?' + q : '') + location.hash);
+    } catch (e) { /* ok */ }
+  }
+  const LIBERA_EM = MODO_TESTE ? Date.now() + 20000 : Date.parse(CONFIG.presente.liberaEm);
+
+  const estado = {
+    entrou: false,
+    votou: false,
+    mudo: lsGet('mudo') === '1',
+    presente: 'trancada', // trancada | destravada | aberta
+    revelando: false
+  };
+
+  /* ---------- Sorteio sem repetir em seguida ---------- */
+  function sorteador(lista) {
+    let ultimo = -1;
+    return function () {
+      if (lista.length <= 1) return lista[0] || '';
+      let i;
+      do { i = Math.floor(Math.random() * lista.length); } while (i === ultimo);
+      ultimo = i;
+      return lista[i];
+    };
+  }
+
+  /* ---------- Toasts ---------- */
+  function toast(msg, tipo) {
+    const box = $('#toasts');
+    const t = document.createElement('div');
+    t.className = 'toast' + (tipo ? ' ' + tipo : '');
+    t.setAttribute('role', 'status');
+    t.textContent = msg;
+    box.appendChild(t);
+    while (box.children.length > 3) box.removeChild(box.firstChild);
+    setTimeout(() => { t.classList.add('sai'); setTimeout(() => t.remove(), 400); }, 3400);
+  }
+
+  function vibrar(p) { try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) { /* ok */ } }
+
+  /* =====================================================================
+     SOM: Web Audio (apitos) + música de fundo
+     ===================================================================== */
+  let actx = null;
+  function audioCtx() {
+    if (!actx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      try { actx = new AC(); } catch (e) { return null; }
+    }
+    if (actx.state === 'suspended') { try { actx.resume().catch(() => {}); } catch (e) { /* ok */ } }
+    return actx;
+  }
+  function tom(freq, dur, opt) {
+    if (estado.mudo) return;
+    const c = audioCtx(); if (!c) return;
+    opt = opt || {};
+    try {
+      const t0 = c.currentTime + (opt.quando || 0);
+      const o = c.createOscillator(), g = c.createGain();
+      o.type = opt.tipo || 'square';
+      o.frequency.setValueAtTime(freq, t0);
+      if (opt.ate) o.frequency.linearRampToValueAtTime(opt.ate, t0 + dur);
+      const vol = opt.vol || 0.07;
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(vol, t0 + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      o.connect(g); g.connect(c.destination);
+      o.start(t0); o.stop(t0 + dur + 0.02);
+    } catch (e) { /* ok */ }
+  }
+  const Som = {
+    tecla() { tom(1250, 0.07, { vol: 0.05 }); },
+    erro() { tom(220, 0.35, { tipo: 'sawtooth', vol: 0.06 }); tom(160, 0.4, { tipo: 'sawtooth', vol: 0.05, quando: 0.18 }); },
+    urnaFim() { // o famoso "piriri" da urna
+      for (let i = 0; i < 6; i++) tom(i % 2 ? 1100 : 1400, 0.07, { vol: 0.06, quando: i * 0.09 });
+      tom(1250, 0.55, { vol: 0.06, quando: 0.6 });
+    },
+    destrava() { tom(660, 0.12, { tipo: 'triangle', vol: 0.12 }); tom(990, 0.25, { tipo: 'triangle', vol: 0.12, quando: 0.12 }); },
+    plim() { tom(1320, 0.15, { tipo: 'triangle', vol: 0.09 }); tom(1760, 0.2, { tipo: 'triangle', vol: 0.07, quando: 0.08 }); },
+    tique() { tom(880, 0.15, { tipo: 'triangle', vol: 0.12 }); },
+    fanfarra() {
+      const n = [[523, 0], [659, 0.15], [784, 0.3], [1047, 0.45], [784, 0.62], [1047, 0.78]];
+      n.forEach(([f, q]) => tom(f, 0.22, { tipo: 'triangle', vol: 0.14, quando: q }));
+      [523, 659, 784, 1047].forEach((f) => tom(f, 1.1, { tipo: 'triangle', vol: 0.09, quando: 0.98 }));
+    }
+  };
+
+  /* ---------- Música de fundo ---------- */
+  /* ---------- Caixinha de música embutida (sem arquivo) ----------
+     Melodias de domínio público, tocadas com Web Audio, bem baixinho. */
+  const Caixinha = (function () {
+    const MUSICAS = [
+      { // Jingle Bells (refrão)
+        bpm: 138,
+        mel: 'E5:1 E5:1 E5:2 E5:1 E5:1 E5:2 E5:1 G5:1 C5:1.5 D5:0.5 E5:4 ' +
+             'F5:1 F5:1 F5:1.5 F5:0.5 F5:1 E5:1 E5:1 E5:0.5 E5:0.5 E5:1 D5:1 D5:1 E5:1 D5:2 G5:2 ' +
+             'E5:1 E5:1 E5:2 E5:1 E5:1 E5:2 E5:1 G5:1 C5:1.5 D5:0.5 E5:4 ' +
+             'F5:1 F5:1 F5:1.5 F5:0.5 F5:1 E5:1 E5:1 E5:0.5 E5:0.5 G5:1 G5:1 F5:1 D5:1 C5:4',
+        bai: 'C3:2 G2:2 C3:2 G2:2 C3:2 G2:2 C3:2 G2:2 F2:2 C3:2 C3:2 G2:2 D3:2 A2:2 G2:2 D3:2 ' +
+             'C3:2 G2:2 C3:2 G2:2 C3:2 G2:2 C3:2 G2:2 F2:2 C3:2 C3:2 G2:2 G2:2 D3:2 C3:4'
+      },
+      { // We Wish You a Merry Christmas (2x)
+        bpm: 150,
+        mel: ('D5:1 G5:1 G5:0.5 A5:0.5 G5:0.5 F#5:0.5 E5:1 E5:1 E5:1 A5:1 A5:0.5 B5:0.5 A5:0.5 G5:0.5 F#5:1 D5:1 D5:1 ' +
+              'B5:1 B5:0.5 C6:0.5 B5:0.5 A5:0.5 G5:1 E5:1 D5:0.5 D5:0.5 E5:1 A5:1 F#5:1 G5:2 R:1 ').repeat(2),
+        bai: 'R:1 G3:3 C3:3 A2:3 D3:3 B2:3 E3:3 C3:1.5 D3:1.5 G2:3 '.repeat(2)
+      }
+    ];
+    const SEMI = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+    function freq(n) {
+      const m = /^([A-G])(#|b)?(\d)$/.exec(n);
+      if (!m) return 0;
+      const midi = (+m[3] + 1) * 12 + SEMI[m[1]] + (m[2] === '#' ? 1 : m[2] === 'b' ? -1 : 0);
+      return 440 * Math.pow(2, (midi - 69) / 12);
+    }
+    const ler = (s) => s.trim().split(/\s+/).map((t) => { const p = t.split(':'); return [p[0], parseFloat(p[1]) || 1]; });
+    MUSICAS.forEach((m) => { m.mel = ler(m.mel); m.bai = ler(m.bai); });
+
+    let master = null, timer = null, tocando = false, idx = 0;
+    function nota(c, f, t, dur, vol, tipo) {
+      if (!f) return;
+      const o = c.createOscillator(), g = c.createGain();
+      const fim = t + Math.max(0.3, Math.min(1.4, dur * 1.6));
+      o.type = tipo;
+      o.frequency.setValueAtTime(f, t);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(vol, t + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001, fim);
+      o.connect(g); g.connect(master);
+      o.start(t); o.stop(fim + 0.05);
+    }
+    function agendarMusica() {
+      if (!tocando || !master || !actx) return;
+      const c = actx, m = MUSICAS[idx % MUSICAS.length];
+      idx++;
+      const batida = 60 / m.bpm, t0 = c.currentTime + 0.15;
+      let t = t0;
+      try {
+        m.mel.forEach(([n, d]) => {
+          if (n !== 'R') { const f = freq(n); nota(c, f, t, d * batida, 0.6, 'sine'); nota(c, f * 2, t, d * batida * 0.6, 0.12, 'triangle'); }
+          t += d * batida;
+        });
+        let tb = t0;
+        m.bai.forEach(([n, d]) => { if (n !== 'R') nota(c, freq(n), tb, d * batida, 0.3, 'triangle'); tb += d * batida; });
+      } catch (e) { /* ok */ }
+      timer = setTimeout(agendarMusica, Math.max(500, (t - c.currentTime + batida * 2) * 1000 - 150));
+    }
+    return {
+      ativo: () => tocando,
+      volume(alvo, ms) {
+        if (!master || !actx) return;
+        try {
+          const t = actx.currentTime;
+          master.gain.cancelScheduledValues(t);
+          master.gain.setValueAtTime(master.gain.value, t);
+          master.gain.linearRampToValueAtTime(alvo, t + (ms || 600) / 1000);
+        } catch (e) { /* ok */ }
+      },
+      tocar(alvo) {
+        const c = audioCtx();
+        if (!c) return;
+        if (tocando) { this.volume(alvo, 900); return; }
+        try {
+          master = c.createGain();
+          master.gain.value = 0;
+          master.connect(c.destination);
+        } catch (e) { master = null; return; }
+        tocando = true;
+        this.volume(alvo, 1800);
+        agendarMusica();
+      },
+      parar() {
+        tocando = false;
+        clearTimeout(timer);
+        if (master) {
+          const m = master;
+          master = null;
+          try { m.gain.setTargetAtTime(0, actx.currentTime, 0.08); } catch (e) { /* ok */ }
+          setTimeout(() => { try { m.disconnect(); } catch (e) { /* ok */ } }, 450);
+        }
+      }
+    };
+  })();
+
+  /* ---------- Música de fundo (mp3 se existir, senão a caixinha) ---------- */
+  const musica = new Audio();
+  musica.loop = true;
+  musica.preload = 'auto';
+  let usarCaixinha = !CONFIG.musica.arquivo;
+  let ganho = null;           // GainNode (só no iPhone, que ignora audio.volume)
+  let pausadaPorAba = false;
+  let pausadaPorVideo = false;
+  let fadeTimer = null;
+  const SEM_VOLUME = (function () { // iPhone/iPad: audio.volume é somente leitura
+    try { const a = document.createElement('audio'); a.volume = 0.5; return a.volume !== 0.5; } catch (e) { return false; }
+  })();
+  musica.addEventListener('error', () => {
+    if (usarCaixinha) return;
+    usarCaixinha = true; // sem musica.mp3: toca a caixinha de música embutida
+    if (estado.entrou && !estado.mudo && !document.hidden) tocarMusica();
+  });
+  if (CONFIG.musica.arquivo) musica.src = CONFIG.musica.arquivo;
+
+  function prepararGanho() {
+    if (!SEM_VOLUME || ganho) return;
+    const c = audioCtx(); if (!c) return;
+    try {
+      const src = c.createMediaElementSource(musica);
+      ganho = c.createGain();
+      ganho.gain.value = 0;
+      src.connect(ganho); ganho.connect(c.destination);
+    } catch (e) { ganho = null; }
+  }
+  function videoTocando() { return videosEls.some((v) => !v.paused && !v.ended); }
+  function volumeAlvo() {
+    const mu = CONFIG.musica, v = videoTocando();
+    if (usarCaixinha) return v ? mu.volumeCaixinhaComVideo : mu.volumeCaixinha;
+    return v ? mu.volumeComVideo : mu.volume;
+  }
+  function volumeMusica(alvo, ms) {
+    if (usarCaixinha) { Caixinha.volume(alvo, ms); return; }
+    if (ganho && actx) {
+      try {
+        const t = actx.currentTime;
+        ganho.gain.cancelScheduledValues(t);
+        ganho.gain.setValueAtTime(ganho.gain.value, t);
+        ganho.gain.linearRampToValueAtTime(alvo, t + ms / 1000);
+      } catch (e) { /* ok */ }
+      return;
+    }
+    if (SEM_VOLUME) return;
+    clearInterval(fadeTimer);
+    const ini = musica.volume, passos = Math.max(1, Math.round(ms / 50));
+    let i = 0;
+    fadeTimer = setInterval(() => {
+      i++;
+      try { musica.volume = Math.min(1, Math.max(0, ini + (alvo - ini) * (i / passos))); } catch (e) { /* ok */ }
+      if (i >= passos) clearInterval(fadeTimer);
+    }, 50);
+  }
+  function tocarMusica() {
+    if (estado.mudo) return;
+    if (usarCaixinha) { Caixinha.tocar(volumeAlvo()); return; }
+    prepararGanho();
+    if (musica.paused) {
+      if (ganho) { try { ganho.gain.value = 0; } catch (e) { /* ok */ } }
+      else if (!SEM_VOLUME) { try { musica.volume = 0; } catch (e) { /* ok */ } }
+    }
+    try {
+      const p = musica.play();
+      if (p && p.catch) p.catch(() => {});
+    } catch (e) { /* ok */ }
+    volumeMusica(volumeAlvo(), 1800);
+  }
+  function pararMusica() {
+    try { musica.pause(); } catch (e) { /* ok */ }
+    Caixinha.parar();
+  }
+  function musicaTocando() { return Caixinha.ativo() || !musica.paused; }
+  function atualizarBtnMudo() {
+    const b = $('#btnMudo');
+    b.textContent = estado.mudo ? '🔇' : '🎵';
+    b.setAttribute('aria-pressed', estado.mudo ? 'true' : 'false');
+    b.setAttribute('aria-label', estado.mudo ? 'Ligar música e sons' : 'Silenciar música e sons');
+  }
+  $('#btnMudo').addEventListener('click', () => {
+    estado.mudo = !estado.mudo;
+    lsSet('mudo', estado.mudo ? '1' : '0');
+    atualizarBtnMudo();
+    if (estado.mudo) { pararMusica(); toast('Som desligado 🔇'); }
+    else { audioCtx(); tocarMusica(); toast('Som ligado 🎵'); }
+  });
+  atualizarBtnMudo();
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      if (musicaTocando()) { pararMusica(); pausadaPorAba = true; }
+    } else if (pausadaPorAba) {
+      pausadaPorAba = false;
+      if (estado.entrou && !estado.mudo && !(!usarCaixinha && SEM_VOLUME && !ganho && videoTocando())) { audioCtx(); tocarMusica(); }
+    }
+  });
+
+  /* =====================================================================
+     CONFETE (canvas) e NEVE
+     ===================================================================== */
+  const Confete = (function () {
+    const cv = $('#confete');
+    const cx = cv.getContext ? cv.getContext('2d') : null;
+    const CORES = ['#c8102e', '#116b3f', '#f6c343', '#ffffff', '#2fbf71', '#ff7aa2'];
+    let parts = [], rodando = false, W = 0, H = 0;
+    function medir() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = window.innerWidth; H = window.innerHeight;
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      if (cx) cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    medir();
+    window.addEventListener('resize', medir);
+    function quadro() {
+      cx.clearRect(0, 0, W, H);
+      parts = parts.filter((p) => p.vida > 0 && p.y < H + 40);
+      for (const p of parts) {
+        p.vy += p.g; p.vx *= 0.985; p.vy *= 0.985; p.x += p.vx + Math.sin(p.fase += 0.08) * p.balanco; p.y += p.vy; p.rot += p.vr; p.vida--;
+        cx.save(); cx.translate(p.x, p.y); cx.rotate(p.rot);
+        cx.globalAlpha = Math.min(1, p.vida / 30);
+        if (p.emoji) { cx.font = p.tam * 2 + 'px serif'; cx.textAlign = 'center'; cx.fillText(p.emoji, 0, 0); }
+        else { cx.fillStyle = p.cor; if (p.redondo) { cx.beginPath(); cx.arc(0, 0, p.tam / 2, 0, 6.283); cx.fill(); } else cx.fillRect(-p.tam / 2, -p.tam / 4, p.tam, p.tam / 2); }
+        cx.restore();
+      }
+      if (parts.length) requestAnimationFrame(quadro); else { rodando = false; cx.clearRect(0, 0, W, H); }
+    }
+    function nova(x, y, vx, vy, o) {
+      return { x, y, vx, vy, g: o.g != null ? o.g : 0.22, rot: Math.random() * 6, vr: (Math.random() - 0.5) * 0.3, tam: 7 + Math.random() * 7,
+        cor: CORES[(Math.random() * CORES.length) | 0], redondo: Math.random() < 0.3, vida: o.vida || 160 + Math.random() * 80,
+        fase: Math.random() * 6, balanco: o.balanco != null ? o.balanco : 0.6, emoji: o.emojis ? o.emojis[(Math.random() * o.emojis.length) | 0] : null };
+    }
+    function iniciar() { if (!rodando && cx) { rodando = true; requestAnimationFrame(quadro); } }
+    function qtd(n) { return REDUZIDO ? Math.ceil(n * 0.25) : n; }
+    return {
+      estouro(x, y, n, o) {
+        if (!cx) return; o = o || {};
+        n = qtd(n || 80);
+        for (let i = 0; i < n && parts.length < 450; i++) {
+          const ang = (o.angulo != null ? o.angulo : -Math.PI / 2) + (Math.random() - 0.5) * (o.abertura || Math.PI * 1.6);
+          const vel = (o.vel || 10) * (0.45 + Math.random() * 0.75);
+          parts.push(nova(x, y, Math.cos(ang) * vel, Math.sin(ang) * vel, o));
+        }
+        iniciar();
+      },
+      doElemento(el, n, o) {
+        const r = el.getBoundingClientRect();
+        this.estouro(r.left + r.width / 2, r.top + r.height / 2, n || 40, o);
+      },
+      chuva(n, o) {
+        if (!cx) return; o = o || {};
+        n = qtd(n || 150);
+        for (let i = 0; i < n && parts.length < 450; i++) {
+          const p = nova(Math.random() * W, -20 - Math.random() * H * 0.8, (Math.random() - 0.5) * 2, 2 + Math.random() * 3, Object.assign({ g: 0.05, vida: 400, balanco: 1.2 }, o));
+          parts.push(p);
+        }
+        iniciar();
+      }
+    };
+  })();
+
+  function iniciarNeve() {
+    if (REDUZIDO) return;
+    const camada = $('#neve');
+    if (camada.childElementCount) return;
+    const n = window.innerWidth < 500 ? 16 : 26; // poucos flocos para não pesar no celular
+    const frag = document.createDocumentFragment();
+    for (let i = 0; i < n; i++) {
+      const f = document.createElement('span');
+      f.className = 'floco';
+      f.textContent = Math.random() < 0.5 ? '❄' : '•';
+      f.style.left = (Math.random() * 100).toFixed(1) + '%';
+      f.style.setProperty('--t', (10 + Math.random() * 14).toFixed(0) + 'px');
+      f.style.setProperty('--d', (9 + Math.random() * 10).toFixed(1) + 's');
+      f.style.setProperty('--atraso', (-Math.random() * 18).toFixed(1) + 's');
+      f.style.setProperty('--x', ((Math.random() - 0.5) * 120).toFixed(0) + 'px');
+      frag.appendChild(f);
+    }
+    camada.appendChild(frag);
+  }
+
+  function flash() {
+    const f = $('#flash');
+    f.classList.remove('on'); void f.offsetWidth; f.classList.add('on');
+  }
+
+  /* ---------- Fotos com fallback (nunca quebram o layout) ---------- */
+  function carregarFoto(moldura, src, alt) {
+    moldura.textContent = '';
+    const emoji = document.createElement('span');
+    emoji.className = 'foto-emoji';
+    emoji.setAttribute('role', 'img');
+    emoji.setAttribute('aria-label', alt);
+    emoji.textContent = CONFIG.emojiSemFoto;
+    moldura.appendChild(emoji);
+    if (!src) return;
+    const img = new Image();
+    img.alt = alt;
+    img.decoding = 'async';
+    img.onload = () => { moldura.textContent = ''; moldura.appendChild(img); };
+    img.onerror = () => { /* fica o emoji */ };
+    img.src = src;
+  }
+
+  /* =====================================================================
+     1) TELA DE BLOQUEIO
+     ===================================================================== */
+  function montarBloqueio() {
+    const sub = $('#bloqSub');
+    sub.innerHTML = 'Detectamos a presença de: <strong>' + esc(CONFIG.subtituloBloqueio) + '</strong> <span class="aka">' + esc(CONFIG.akaBloqueio) + '</span>';
+
+    // Scanner estilo terminal
+    const term = $('#scanner');
+    const linhas = [
+      { t: '> iniciando scanner natalino… ', v: 'OK ✅' },
+      { t: '> nível de amor: ', v: 'calculando…', seq: ['alto', 'MUITO alto', 'infinito 💖'] },
+      { t: '> detector de saudade: ', v: '▓▓▓▓▓▓▓▓▓▓ 100%' },
+      { t: '> idade: ', v: 'CENSURADO 🤐' },
+      { t: "> amor pelo número 13: ", v: "⭐⭐⭐ máximo" },
+      { t: '> nível de curiosidade: ', v: 'perigosíssimo 👀' },
+      { t: '> resultado: ', v: 'é ela mesma. 🎄' }
+    ];
+    let atraso = 300;
+    linhas.forEach((l) => {
+      setTimeout(() => {
+        const cur = term.querySelector('.cursor'); if (cur) cur.classList.remove('cursor');
+        const p = document.createElement('p');
+        p.className = 'cursor';
+        p.appendChild(document.createTextNode(l.t));
+        const val = document.createElement('span');
+        val.className = 'valor';
+        val.textContent = l.v;
+        p.appendChild(val);
+        term.appendChild(p);
+        if (l.seq) l.seq.forEach((s, i) => setTimeout(() => { val.textContent = s; }, 650 * (i + 1)));
+      }, atraso);
+      atraso += l.seq ? 2400 : 750;
+    });
+
+    // Botão "Não sou eu" que foge
+    const zona = $('#fugaZona'), fuga = $('#btnNaoSou');
+    const textos = ['Volta aqui 😂', 'Desiste', 'Sabemos que é você', 'Ok, é você sim ✅'];
+    let tentativas = 0, ultimoToque = 0;
+    function foge(e) {
+      if (fuga.disabled) return;
+      if (e && e.type === 'click' && Date.now() - ultimoToque < 700) return;
+      if (e && e.type !== 'click') ultimoToque = Date.now();
+      if (e && e.cancelable && e.type !== 'click') e.preventDefault();
+      fuga.textContent = textos[Math.min(tentativas, textos.length - 1)];
+      tentativas++;
+      Som.tecla();
+      if (tentativas >= textos.length) {
+        fuga.disabled = true;
+        fuga.setAttribute('aria-disabled', 'true');
+        $('#btnSouEu').focus({ preventScroll: true });
+        return;
+      }
+      const zw = zona.clientWidth, zh = zona.clientHeight;
+      const bw = fuga.offsetWidth, bh = fuga.offsetHeight;
+      const atual = fuga.offsetLeft;
+      let x, tent = 0;
+      do { x = Math.random() * Math.max(0, zw - bw); tent++; } while (Math.abs(x - atual) < bw * 0.6 && tent < 12);
+      const y = Math.random() * Math.max(0, zh - bh);
+      fuga.classList.add('movido');
+      fuga.style.left = x.toFixed(0) + 'px';
+      fuga.style.top = y.toFixed(0) + 'px';
+    }
+    fuga.addEventListener('pointerdown', foge);
+    fuga.addEventListener('click', foge);
+    fuga.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') foge(e); });
+
+    // Confirmar
+    $('#btnSouEu').addEventListener('click', entrar);
+  }
+
+  function entrar() {
+    if (estado.entrou) return;
+    estado.entrou = true;
+    audioCtx();       // destrava o som (precisa ser dentro do clique)
+    tocarMusica();    // começa baixinho, dentro do clique (exigência do iPhone)
+    Som.plim();
+    flash();
+    Confete.estouro(window.innerWidth / 2, window.innerHeight * 0.55, 150, { vel: 13 });
+    iniciarNeve();
+    const ov = $('#bloqueio');
+    ov.classList.add('saindo');
+    document.body.classList.remove('travado');
+    const main = $('#principal');
+    main.inert = false;
+    main.removeAttribute('inert');
+    main.removeAttribute('aria-hidden');
+    window.scrollTo(0, 0);
+    $('#btnMudo').hidden = false;
+    setTimeout(() => {
+      ov.hidden = true;
+      $('#tituloPrincipal').focus({ preventScroll: true });
+      toast('Acesso liberado, Patroa! 🎄', 'ouro');
+      observarBarra();
+    }, 600);
+  }
+
+  /* =====================================================================
+     2) ABERTURA
+     ===================================================================== */
+  function montarAbertura() {
+    $('#nomeDestaque').textContent = CONFIG.nomeDestaque;
+
+    // Letreiro (conteúdo duplicado para o loop ficar contínuo)
+    const trilho = $('#tickerTrilho');
+    const montar = (oculto) => CONFIG.manchetes.map((m) => '<span' + (oculto ? ' aria-hidden="true"' : '') + '>' + esc(m) + '</span>').join('');
+    trilho.innerHTML = montar(false) + montar(true);
+    const totalChars = CONFIG.manchetes.join('').length;
+    trilho.style.setProperty('--dur', Math.max(25, Math.round(totalChars * 0.22)) + 's');
+
+    // Apelidos
+    const cores = ['var(--red)', 'var(--green-light)', 'var(--gold)', '#fff', '#ff9ec0', '#7fd1ff'];
+    const rot = [-4, 3, -2, 4, -3, 2];
+    const box = $('#apelidos');
+    CONFIG.apelidos.forEach((a, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn apelido';
+      b.textContent = a.nome;
+      b.style.setProperty('--r', rot[i % rot.length] + 'deg');
+      b.style.background = cores[i % cores.length];
+      if (i % cores.length === 0) b.style.color = '#fff';
+      b.addEventListener('click', () => {
+        Som.plim();
+        Confete.doElemento(b, 45);
+        toast(a.toast);
+      });
+      box.appendChild(b);
+    });
+
+    // Suporte do coração
+    $('#btnSuporte').addEventListener('click', (e) => {
+      Confete.doElemento(e.currentTarget, 30, { emojis: ['💖', '💛', '❤️'] });
+      toast('Suporte do coração: atendimento 24h, pra sempre 💖');
+    });
+
+    // NÃO CLIQUE AQUI
+    const msgs = CONFIG.mensagensNaoClique;
+    let idx = 0;
+    const depois = sorteador(msgs.slice(1));
+    $('#btnNaoClique').addEventListener('click', (e) => {
+      const m = idx < msgs.length ? msgs[idx++] : depois();
+      Som.erro();
+      vibrar(60);
+      Confete.doElemento(e.currentTarget, 30);
+      toast(m);
+    });
+
+    // FAZ O L
+    $('#adesivoConfirma').textContent = CONFIG.numero + ' CONFIRMA';
+    const msgL = sorteador(CONFIG.mensagensL);
+    $('#btnFazL').addEventListener('click', (e) => {
+      const b = e.currentTarget;
+      b.classList.remove('acenando'); void b.offsetWidth; b.classList.add('acenando');
+      Som.plim();
+      Confete.doElemento(b, 45, { emojis: ['✋', '⭐', '❤️'] });
+      toast(msgL());
+    });
+  }
+
+  /* ---------- Pesquisa de aprovação ---------- */
+  function montarPesquisa() {
+    const p = CONFIG.pesquisa;
+    if (!p) { $('#pesquisa').hidden = true; return; }
+    $('#tituloPesquisa').textContent = p.titulo;
+    $('#pesquisaDestaque').textContent = p.destaque;
+    $('#pesquisaDestaqueTexto').textContent = p.destaqueTexto;
+    $('#pesquisaFonte').textContent = p.fonte;
+    const box = $('#pesquisaBarras');
+    box.innerHTML = p.itens.map((it) =>
+      '<div><div class="barra-pesq-topo"><span>' + esc(it.rotulo) + '</span><span>' + esc(it.valor) + '%</span></div>' +
+      '<div class="barra-pesq" role="img" aria-label="' + esc(it.rotulo) + ': ' + esc(it.valor) + '%"><i' + (it.valor ? '' : ' class="zero"') + ' data-v="' + Math.max(0, Math.min(100, +it.valor || 0)) + '"></i></div></div>'
+    ).join('');
+    const encher = () => box.querySelectorAll('i').forEach((i) => { i.style.width = i.dataset.v + '%'; });
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((ents) => {
+        if (ents.some((x) => x.isIntersecting)) { io.disconnect(); encher(); }
+      }, { threshold: 0.3 });
+      io.observe(box);
+    } else encher();
+  }
+
+  /* ---------- Checagem de fatos ---------- */
+  function montarChecagem() {
+    const lista = CONFIG.checagem || [];
+    if (!lista.length) { $('#checagem').hidden = true; return; }
+    const box = $('#checagemLista');
+    let revelados = 0;
+    lista.forEach((f) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'fato ' + (f.tipo || 'verdade');
+      b.setAttribute('aria-expanded', 'false');
+      b.innerHTML = '“' + esc(f.frase) + '”<span class="dica-toque">👆 toque pra checar</span><span class="selo">' + esc(f.veredito) + '</span>';
+      b.addEventListener('click', () => {
+        if (b.classList.contains('revelado')) return;
+        b.classList.add('revelado');
+        b.setAttribute('aria-expanded', 'true');
+        if (f.tipo === 'fake') { Som.erro(); vibrar(60); }
+        else { Som.plim(); Confete.doElemento(b, 25, f.tipo === 'verdade' ? undefined : { emojis: ['🔍'] }); }
+        revelados++;
+        if (revelados === lista.length) setTimeout(() => toast('Checagem concluída: a Patroa segue aprovada ✅', 'ouro'), 500);
+      });
+      box.appendChild(b);
+    });
+  }
+
+  let barraIniciada = false;
+  function observarBarra() {
+    const el = $('#carregando');
+    const iniciar = () => {
+      if (barraIniciada) return;
+      barraIniciada = true;
+      const fill = $('#barraFill'), txt = $('#carregandoTxt'), barra = $('#barra');
+      requestAnimationFrame(() => { fill.style.width = '99%'; });
+      let p = 0;
+      const t = setInterval(() => {
+        p = Math.min(99, p + Math.max(1, Math.round((99 - p) / 7)));
+        txt.textContent = 'CARREGANDO PRESENTE... ' + p + '%';
+        barra.setAttribute('aria-valuenow', String(p));
+        if (p >= 99) {
+          clearInterval(t);
+          setTimeout(() => {
+            barra.classList.add('erro');
+            txt.textContent = 'CARREGANDO PRESENTE... 99% 🥴';
+            $('#erroMsg').hidden = false;
+            Som.erro();
+          }, 900);
+        }
+      }, 110);
+    };
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((ents) => {
+        if (ents.some((e) => e.isIntersecting)) { io.disconnect(); iniciar(); }
+      }, { threshold: 0.4 });
+      io.observe(el);
+    } else iniciar();
+  }
+
+  /* =====================================================================
+     3) FICHA DA CANDIDATA
+     ===================================================================== */
+  function montarFicha() {
+    $('#dossieNumero').textContent = 'CANDIDATURA Nº ' + CONFIG.numero;
+    $('#placaNumero').textContent = 'Nº ' + CONFIG.numero;
+    carregarFoto($('#fotoFicha'), CONFIG.fotoFicha, 'Foto da candidata ' + CONFIG.nomeDestaque);
+
+    const campos = [
+      ['Nome', CONFIG.nomeCompleto],
+      ['Vulgo', CONFIG.apelidos.map((a) => a.nome).join(' • ')],
+      ['Número', CONFIG.numero + (CONFIG.numeroLegenda ? ' (' + CONFIG.numeroLegenda + ')' : '')],
+      ['Partido', CONFIG.partidoSigla + ' — ' + CONFIG.partidoNome],
+      ['Slogan', '“' + CONFIG.slogan + '”'],
+      ['Periculosidade', CONFIG.periculosidade]
+    ].concat(CONFIG.fichaExtras || []);
+    $('#ficha').innerHTML = campos.map(([k, v]) => '<div><dt>' + esc(k) + '</dt><dd>' + esc(v) + '</dd></div>').join('');
+    $('#feitos').innerHTML = CONFIG.feitos.map((f) => '<li>' + esc(f) + '</li>').join('');
+    $('#plano').innerHTML = CONFIG.planoDeGoverno.map((p) => '<li>' + esc(p.promessa) + (p.nota ? '<span class="nota">(' + esc(p.nota) + ')</span>' : '') + '</li>').join('');
+    $('#mensagem').textContent = CONFIG.mensagem;
+    $('#assinatura').textContent = CONFIG.assinatura;
+  }
+
+  /* =====================================================================
+     4) URNA ELETRÔNICA
+     ===================================================================== */
+  const urna = { digitos: '', modo: 'digitando', timer: null }; // modos: digitando | branco | nulo | fim | ocupada
+  function telaNumero() {
+    let h = '<div class="tela-num"><span>Número:</span>';
+    for (let i = 0; i < CONFIG.numero.length; i++) {
+      const d = urna.digitos[i] || '';
+      const atual = i === urna.digitos.length && urna.modo === 'digitando';
+      h += '<span class="num-caixa' + (atual ? ' atual' : '') + '" aria-hidden="true">' + esc(d) + '</span>';
+    }
+    return h + '<span class="sr-only">' + (urna.digitos ? 'digitado ' + esc(urna.digitos.split('').join(' ')) : 'nenhum número digitado') + '</span></div>';
+  }
+  const RODAPE = '<div class="tela-rodape">Aperte a tecla:<br><b>CONFIRMA</b> para CONFIRMAR este voto<br><b>CORRIGE</b> para REINICIAR este voto</div>';
+
+  function renderUrna() {
+    const tela = $('#urnaTela');
+    tela.className = 'urna-tela';
+    const n = urna.digitos, completo = n.length === CONFIG.numero.length;
+    if (urna.modo === 'fim') {
+      tela.classList.add('fim-tela');
+      tela.innerHTML = '<div class="fim">FIM</div><div class="fim-sub">VOTOU ✅</div>';
+      return;
+    }
+    if (urna.modo === 'branco') {
+      tela.innerHTML = '<div class="tela-topo">SEU VOTO PARA</div><div class="tela-cargo">PATROA DO ANO</div>' +
+        '<div class="tela-grande">VOTO EM BRANCO 😾</div><p style="text-align:center;margin:0">Sem coração… tente de novo.</p>' + RODAPE;
+      return;
+    }
+    if (urna.modo === 'nulo') {
+      tela.innerHTML = '<div class="tela-topo">SEU VOTO PARA</div><div class="tela-cargo">PATROA DO ANO</div>' +
+        '<div class="tela-grande">VOTO NULO 😬</div><p style="text-align:center;margin:0">A Patroa viu isso. Recomeçando…</p>';
+      return;
+    }
+    const esp = completo ? especial(n) : null;
+    if (esp) {
+      tela.classList.add(esp.tipo === 'barrado' ? 'proibido' : 'coracao');
+      tela.innerHTML = '<div class="tela-topo">SEU VOTO PARA</div><div class="tela-cargo">PATROA DO ANO</div>' + telaNumero() +
+        '<div class="tela-grande">' + esc(esp.tela) + '</div>' +
+        '<p style="text-align:center;margin:0">' + esc(esp.texto) + '</p>' + RODAPE;
+      return;
+    }
+    let corpo = '';
+    if (completo && n === CONFIG.numero) {
+      corpo = '<div class="tela-cand"><div class="foto-moldura" id="fotoUrna"></div><div class="tela-info">' +
+        '<p><span>Nome:</span><b>' + esc(CONFIG.nomeDestaque) + '</b></p>' +
+        '<p><span>Cargo:</span><b>' + esc(CONFIG.cargo) + '</b></p>' +
+        '<p><span>Partido:</span><b>' + esc(CONFIG.partidoSigla) + ' — ' + esc(CONFIG.partidoNome) + '</b></p></div></div>';
+    } else if (completo) {
+      corpo = '<div class="tela-grande">NÚMERO ERRADO</div><p style="text-align:center;margin:0;font-weight:700">VOTO NULO</p>';
+    } else {
+      corpo = '<p style="margin:6px 0 0">Digite o número da sua candidata no teclado da urna</p>';
+    }
+    tela.innerHTML = '<div class="tela-topo">SEU VOTO PARA</div><div class="tela-cargo">PATROA DO ANO</div>' + telaNumero() + corpo + (completo ? RODAPE : '');
+    const f = $('#fotoUrna');
+    if (f) carregarFoto(f, CONFIG.fotoUrna, 'Foto da candidata na urna');
+  }
+
+  function teclaUrna(d) {
+    if (urna.modo !== 'digitando') return;
+    if (urna.digitos.length >= CONFIG.numero.length) { Som.tecla(); return; }
+    urna.digitos += d;
+    Som.tecla();
+    renderUrna();
+    if (urna.digitos.length !== CONFIG.numero.length) return;
+    const esp = especial(urna.digitos);
+    if (urna.digitos === CONFIG.numero) {
+      Som.plim();
+      Confete.doElemento($('#urnaTela'), 30, { emojis: ['⭐'] });
+    } else if (esp && esp.tipo === 'barrado') {
+      Som.erro();
+      vibrar([150, 80, 150]);
+      if (esp.toast) toast(esp.toast, 'tribunal');
+    } else if (esp && esp.toast) {
+      toast(esp.toast);
+    }
+  }
+  function especial(n) {
+    const m = CONFIG.numerosEspeciais || {};
+    return Object.prototype.hasOwnProperty.call(m, n) && n !== CONFIG.numero ? m[n] : null;
+  }
+  function corrigeUrna() {
+    if (urna.modo === 'ocupada') return;
+    clearTimeout(urna.timer);
+    urna.digitos = '';
+    urna.modo = 'digitando';
+    tom(700, 0.08, { vol: 0.05 });
+    renderUrna();
+  }
+  function brancoUrna() {
+    if (urna.modo === 'ocupada' || urna.modo === 'fim') return;
+    clearTimeout(urna.timer);
+    urna.digitos = '';
+    urna.modo = 'branco';
+    Som.erro();
+    renderUrna();
+    toast('Voto em branco no Natal?? Sem coração 😾');
+    urna.timer = setTimeout(() => { urna.modo = 'digitando'; renderUrna(); }, 2600);
+  }
+  function confirmaUrna() {
+    if (urna.modo === 'fim') { toast('Seu voto já foi computado ✅ (aperte CORRIGE pra votar de novo)'); return; }
+    if (urna.modo !== 'digitando') return;
+    const n = urna.digitos;
+    if (n.length < CONFIG.numero.length) { Som.erro(); toast('Digite os ' + CONFIG.numero.length + ' números primeiro 😉'); return; }
+    const esp = especial(n);
+    if (esp && esp.tipo === 'barrado') {
+      Som.erro();
+      vibrar([200, 100, 200]);
+      toast(esp.toastConfirma || esp.toast || 'Voto recusado 🚫', 'tribunal');
+      const tela = $('#urnaTela'); tela.classList.remove('proibido'); void tela.offsetWidth; tela.classList.add('proibido');
+      return;
+    }
+    if (esp) {
+      urna.modo = 'ocupada';
+      Som.erro();
+      toast(esp.toastConfirma || esp.texto, 'ouro');
+      urna.timer = setTimeout(() => { urna.digitos = ''; urna.modo = 'digitando'; renderUrna(); }, 2600);
+      return;
+    }
+    if (n !== CONFIG.numero) {
+      urna.modo = 'nulo';
+      Som.erro();
+      renderUrna();
+      toast('VOTO NULO?! A Patroa anotou seu nome 📝');
+      urna.timer = setTimeout(() => { urna.digitos = ''; urna.modo = 'digitando'; renderUrna(); }, 2600);
+      return;
+    }
+    // Voto certo!
+    urna.modo = 'ocupada';
+    Som.urnaFim();
+    setTimeout(() => {
+      urna.modo = 'fim';
+      renderUrna();
+      mostrarBoletim(true);
+      Confete.estouro(window.innerWidth / 2, window.innerHeight * 0.5, 160, { vel: 14 });
+      toast('ELEITA! Por unanimidade 👑', 'ouro');
+      setTimeout(() => liberarConteudo(true), 1400);
+    }, 1100);
+  }
+  function mostrarBoletim(animar) {
+    const b = $('#boletim');
+    b.innerHTML =
+      '<h3>BOLETIM DE URNA</h3>' +
+      '<p style="text-align:center">ELEIÇÃO PRA PATROA DO ANO • NATAL 2026</p>' +
+      '<p style="text-align:center">ZONA: CORAÇÃO • SEÇÃO: FAMÍLIA</p>' +
+      '<div class="linha"></div>' +
+      '<p>Nº ' + esc(CONFIG.numero) + ' (' + esc(CONFIG.partidoSigla) + ') ........ 100%</p>' +
+      '<p>Brancos ................ 0%</p>' +
+      '<p>Nulos .................. 0%</p>' +
+      Object.keys(CONFIG.numerosEspeciais || {}).filter((k) => CONFIG.numerosEspeciais[k].tipo === 'barrado').map((k) => '<p>Nº ' + esc(k) + ' ....... barrado 🚫</p>').join('') +
+      '<div class="linha"></div>' +
+      '<p class="resumo">Nº ' + esc(CONFIG.numero) + ': 100% • Brancos: 0% • Nulos: 0%</p>' +
+      '<p class="eleita">ELEITA POR UNANIMIDADE 👑</p>' +
+      '<p style="text-align:center;margin-top:6px">Apuração auditada pelo Papai Noel 🎅</p>';
+    if (!animar) b.style.animation = 'none';
+    b.hidden = false;
+  }
+  function montarUrna() {
+    $('#dica').textContent = CONFIG.dica || '';
+    const teclas = $('#teclas');
+    ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0'].forEach((d) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'tecla' + (d === '0' ? ' tecla-zero' : '');
+      b.textContent = d;
+      b.setAttribute('aria-label', 'Tecla ' + d);
+      b.addEventListener('click', () => teclaUrna(d));
+      teclas.appendChild(b);
+    });
+    $('#btnBranco').addEventListener('click', brancoUrna);
+    $('#btnCorrige').addEventListener('click', corrigeUrna);
+    $('#btnConfirma').addEventListener('click', confirmaUrna);
+    // Teclado físico (computador)
+    document.addEventListener('keydown', (e) => {
+      if (!estado.entrou || e.ctrlKey || e.metaKey || e.altKey) return;
+      const alvo = e.target;
+      if (alvo && (alvo.tagName === 'INPUT' || alvo.tagName === 'TEXTAREA')) return;
+      if (!$('#modalPresente').hidden) return;
+      if (alvo !== document.body && !(alvo.closest && alvo.closest('#urna'))) return;
+      if (/^[0-9]$/.test(e.key)) { teclaUrna(e.key); e.preventDefault(); }
+      else if (e.key === 'Backspace') { corrigeUrna(); e.preventDefault(); }
+      else if (e.key === 'Enter' && alvo === document.body) { confirmaUrna(); e.preventDefault(); }
+    });
+    renderUrna();
+  }
+
+  /* =====================================================================
+     5) CADEADO E LIBERAÇÃO
+     ===================================================================== */
+  function liberarConteudo(animado) {
+    if (estado.votou && animado) { return; }
+    const jaEstava = estado.votou;
+    estado.votou = true;
+    lsSet('votou', '1');
+    const card = $('#cardCadeado'), icone = $('#cadeadoIcone');
+    const abrirSecoes = () => {
+      $('#cadeado').hidden = true;
+      $('#recados').hidden = false;
+      $('#presente').hidden = false;
+      carregarVideos();
+      atualizarPresente();
+    };
+    if (!animado || jaEstava) {
+      if (urna.modo !== 'fim') { urna.modo = 'fim'; renderUrna(); mostrarBoletim(false); }
+      abrirSecoes();
+      return;
+    }
+    icone.textContent = '🔓';
+    icone.classList.add('abrindo');
+    Som.destrava();
+    const r = card.getBoundingClientRect();
+    if (r.bottom > 0 && r.top < window.innerHeight) Confete.doElemento(card, 50);
+    setTimeout(() => card.classList.add('sumindo'), 700);
+    setTimeout(() => {
+      abrirSecoes();
+      const alvo = $('#recados');
+      try { alvo.scrollIntoView({ behavior: REDUZIDO ? 'auto' : 'smooth', block: 'start' }); } catch (e) { alvo.scrollIntoView(); }
+      toast('🔓 Conteúdo liberado! Pronunciamento e presente pra você', 'ouro');
+    }, 1300);
+  }
+
+  /* =====================================================================
+     6) VÍDEOS
+     ===================================================================== */
+  const videosEls = [];
+  function montarVideos() {
+    const lista = $('#listaVideos');
+    const reacoes = (CONFIG.reacoes || []).map((r) => ({ txt: r.texto, msg: r.msgs && r.msgs.length ? r.msgs : [r.texto], emojis: r.emojis, replay: r.replay }));
+    CONFIG.videos.forEach((cfg, i) => {
+      const card = document.createElement('article');
+      card.className = 'card video-card';
+      const idEtq = 'videoEtq' + i;
+      card.innerHTML =
+        '<span class="adesivo" id="' + idEtq + '">' + esc(cfg.etiqueta) + '</span>' +
+        '<div class="video-moldura"></div>' +
+        (cfg.legenda ? '<p class="legenda">' + esc(cfg.legenda) + '</p>' : '') +
+        '<div class="reacoes" role="group" aria-label="Reações"></div>';
+      const moldura = card.querySelector('.video-moldura');
+      const v = document.createElement('video');
+      v.controls = true;
+      v.playsInline = true;
+      v.setAttribute('playsinline', '');
+      v.setAttribute('webkit-playsinline', '');
+      v.preload = 'metadata';
+      v.setAttribute('aria-labelledby', idEtq);
+      v.dataset.src = cfg.arquivo;
+      v.dataset.falhou = '0';
+      const falhar = () => {
+        if (v.dataset.falhou === '1') return;
+        v.dataset.falhou = '1';
+        try { v.pause(); } catch (e) { /* ok */ }
+        moldura.innerHTML = '<div class="video-falta"><span class="grande">🎬📦</span><p>Esse vídeo ainda está sendo embrulhado…</p><p style="font-weight:400">Volta daqui a pouquinho!</p></div>';
+        atualizarDucking();
+      };
+      v.addEventListener('error', falhar);
+      v.addEventListener('loadedmetadata', () => {
+        if (v.videoWidth && v.videoHeight) v.style.setProperty('--ar', v.videoWidth + '/' + v.videoHeight);
+      });
+      v.addEventListener('play', () => {
+        videosEls.forEach((o) => { if (o !== v && !o.paused) { try { o.pause(); } catch (e) { /* ok */ } } });
+        atualizarDucking();
+      });
+      v.addEventListener('pause', atualizarDucking);
+      v.addEventListener('ended', atualizarDucking);
+      v._falhar = falhar;
+      moldura.appendChild(v);
+      videosEls.push(v);
+
+      const grupo = card.querySelector('.reacoes');
+      reacoes.forEach((r) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'btn';
+        b.textContent = r.txt;
+        const sortear = sorteador(r.msg);
+        b.addEventListener('click', () => {
+          Confete.doElemento(b, 40, r.emojis ? { emojis: r.emojis } : undefined);
+          Som.plim();
+          if (r.replay) {
+            if (v.dataset.falhou === '1' || !v.getAttribute('src')) { toast('Esse vídeo ainda não chegou 📦'); return; }
+            try { v.currentTime = 0; const p = v.play(); if (p && p.catch) p.catch(() => {}); } catch (e) { /* ok */ }
+          }
+          toast(sortear());
+        });
+        grupo.appendChild(b);
+      });
+      lista.appendChild(card);
+    });
+  }
+  let videosCarregados = false;
+  function carregarVideos() { // só baixa os vídeos depois do voto (economiza dados do celular)
+    if (videosCarregados) return;
+    videosCarregados = true;
+    videosEls.forEach((v) => {
+      if (!v.dataset.src) { v._falhar(); return; }
+      v.src = v.dataset.src;
+      try { v.load(); } catch (e) { /* ok */ }
+    });
+  }
+  function atualizarDucking() {
+    if (!estado.entrou || estado.mudo) return;
+    if (usarCaixinha) { volumeMusica(volumeAlvo(), videoTocando() ? 400 : 900); return; }
+    if (videoTocando()) {
+      if (ganho || !SEM_VOLUME) volumeMusica(CONFIG.musica.volumeComVideo, 400);
+      else if (!musica.paused) { try { musica.pause(); } catch (e) { /* ok */ } pausadaPorVideo = true; }
+    } else {
+      if (pausadaPorVideo) { pausadaPorVideo = false; tocarMusica(); }
+      else volumeMusica(CONFIG.musica.volume, 900);
+    }
+  }
+
+  /* =====================================================================
+     7) O PRESENTE
+     ===================================================================== */
+  const mensagemCaixa = sorteador(CONFIG.mensagensCaixa);
+  const dois = (n) => (n < 10 ? '0' : '') + n;
+
+  function montarPresente() {
+    const dataValida = !isNaN(LIBERA_EM);
+    if (!dataValida && window.console) console.warn('CONFIG.presente.liberaEm inválida; a caixa fica destravada.');
+    const aberto = !MODO_TESTE && lsGet('presenteAberto') === '1';
+    const liberado = !MODO_TESTE && lsGet('presenteLiberado') === '1';
+    if (aberto) estado.presente = 'aberta';
+    else if (liberado || !dataValida || Date.now() >= LIBERA_EM) estado.presente = 'destravada';
+
+    $('#caixa').addEventListener('click', cliqueCaixa);
+    $('#btnAbrir').addEventListener('click', cliqueCaixa);
+    $('#btnTenhoSenha').addEventListener('click', () => {
+      const f = $('#formSenha');
+      f.hidden = !f.hidden;
+      $('#btnTenhoSenha').setAttribute('aria-expanded', f.hidden ? 'false' : 'true');
+      if (!f.hidden) setTimeout(() => $('#campoSenha').focus(), 50);
+    });
+    $('#formSenha').addEventListener('submit', enviarSenha);
+    atualizarPresente();
+    setInterval(tickPresente, 1000);
+
+    // Modal
+    $('#modalFechar').addEventListener('click', fecharCartao);
+    $('#modalOk').addEventListener('click', () => { Confete.chuva(60, { emojis: ['❤️', '💖'] }); fecharCartao(); });
+    $('#modalPresente').addEventListener('click', (e) => { if (e.target.id === 'modalPresente') fecharCartao(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#modalPresente').hidden) fecharCartao(); });
+    $('#btnCopiar').addEventListener('click', async () => {
+      const txt = CONFIG.presente.codigo;
+      try { await navigator.clipboard.writeText(txt); toast('Código copiado 📋'); }
+      catch (e) { toast('Não deu pra copiar automático: segure o dedo no código 😉'); }
+    });
+  }
+
+  function atualizarPresente() {
+    const caixa = $('#caixa'), selo = $('#caixaSelo');
+    const timer = $('#timer'), texto = $('#presenteTexto'), btnAbrir = $('#btnAbrir'), btnSenha = $('#btnTenhoSenha'), form = $('#formSenha');
+    caixa.classList.toggle('aberta', estado.presente === 'aberta');
+    if (estado.presente === 'trancada') {
+      selo.textContent = '🔒';
+      timer.hidden = false;
+      texto.textContent = 'Só abre na virada do Natal. Sem pressa Janita… (sabemos que você vai tentar espiar 👀)';
+      btnAbrir.hidden = true;
+      btnSenha.hidden = false;
+      caixa.setAttribute('aria-label', 'Caixa Presidencial trancada. Toque para tentar espiar.');
+      atualizarTimer();
+    } else if (estado.presente === 'destravada') {
+      selo.textContent = '🔓';
+      timer.hidden = true;
+      texto.textContent = Date.now() >= LIBERA_EM
+        ? 'É NATAL! 🎄 A caixa foi destravada. Pode abrir, Boss!'
+        : 'Senha aceita 🔑 A caixa foi destravada antes da hora. Pode abrir, Boss!';
+      btnAbrir.hidden = false;
+      btnAbrir.textContent = '🎁 Abrir a caixa!';
+      btnSenha.hidden = true; form.hidden = true;
+      caixa.setAttribute('aria-label', 'Caixa Presidencial destravada. Toque para abrir.');
+    } else {
+      selo.textContent = '🎁';
+      timer.hidden = true;
+      texto.textContent = 'Presente aberto ✅ Feliz Natal, Patroa!';
+      btnAbrir.hidden = false;
+      btnAbrir.textContent = '🎁 Ver meu presente de novo';
+      btnSenha.hidden = true; form.hidden = true;
+      caixa.setAttribute('aria-label', 'Caixa Presidencial aberta. Toque para ver o presente.');
+    }
+  }
+  function atualizarTimer() {
+    let falta = Math.max(0, LIBERA_EM - Date.now());
+    const s = Math.floor(falta / 1000);
+    $('#tDias').textContent = dois(Math.floor(s / 86400));
+    $('#tHoras').textContent = dois(Math.floor((s % 86400) / 3600));
+    $('#tMin').textContent = dois(Math.floor((s % 3600) / 60));
+    $('#tSeg').textContent = dois(s % 60);
+  }
+  function tickPresente() {
+    if (estado.presente !== 'trancada') return;
+    if (Date.now() >= LIBERA_EM) {
+      estado.presente = 'destravada';
+      atualizarPresente();
+      // Chegou a hora com a página aberta: revela sozinho (se o conteúdo já foi liberado pelo voto)
+      if (estado.votou && estado.entrou) revelar();
+      else toast('🎄 É NATAL! A Caixa Presidencial destravou. Vote no 25 pra abrir!', 'ouro');
+    } else atualizarTimer();
+  }
+  function cliqueCaixa() {
+    if (estado.revelando) return;
+    if (estado.presente === 'trancada') {
+      const caixa = $('#caixa');
+      caixa.classList.remove('espiando'); void caixa.offsetWidth; caixa.classList.add('espiando');
+      setTimeout(() => caixa.classList.remove('espiando'), 450);
+      Som.tecla();
+      const m = mensagemCaixa();
+      $('#presenteMsg').textContent = m;
+      toast(m);
+    } else if (estado.presente === 'destravada') revelar();
+    else abrirCartao();
+  }
+
+  /* ---------- Senha (SHA-256 com salt) ---------- */
+  function normalizarSenha(s) {
+    s = String(s || '');
+    try { s = s.normalize('NFC'); } catch (e) { /* ok */ }
+    return s.toLowerCase().replace(/\s+/g, '');
+  }
+  function sha256Js(bytes) { // reserva, caso crypto.subtle não exista (ex.: http sem cadeado)
+    const K = [], H = [];
+    let n = 2, c = 0;
+    const frac = (x) => ((x - Math.floor(x)) * 4294967296) >>> 0;
+    while (c < 64) {
+      let primo = true;
+      for (let d = 2; d * d <= n; d++) if (n % d === 0) { primo = false; break; }
+      if (primo) { if (c < 8) H[c] = frac(Math.pow(n, 1 / 2)); K[c] = frac(Math.pow(n, 1 / 3)); c++; }
+      n++;
+    }
+    const l = bytes.length, tam = ((l + 9 + 63) >> 6) << 6;
+    const m = new Uint8Array(tam); m.set(bytes); m[l] = 0x80;
+    const dv = new DataView(m.buffer);
+    dv.setUint32(tam - 4, (l * 8) >>> 0); dv.setUint32(tam - 8, Math.floor(l / 536870912));
+    const w = new Uint32Array(64), ror = (x, r) => (x >>> r) | (x << (32 - r));
+    for (let i = 0; i < tam; i += 64) {
+      for (let t = 0; t < 16; t++) w[t] = dv.getUint32(i + t * 4);
+      for (let t = 16; t < 64; t++) {
+        const s0 = ror(w[t - 15], 7) ^ ror(w[t - 15], 18) ^ (w[t - 15] >>> 3);
+        const s1 = ror(w[t - 2], 17) ^ ror(w[t - 2], 19) ^ (w[t - 2] >>> 10);
+        w[t] = (w[t - 16] + s0 + w[t - 7] + s1) | 0;
+      }
+      let [a, b, cc, d, e, f, g, h] = H;
+      for (let t = 0; t < 64; t++) {
+        const t1 = (h + (ror(e, 6) ^ ror(e, 11) ^ ror(e, 25)) + ((e & f) ^ (~e & g)) + K[t] + w[t]) | 0;
+        const t2 = ((ror(a, 2) ^ ror(a, 13) ^ ror(a, 22)) + ((a & b) ^ (a & cc) ^ (b & cc))) | 0;
+        h = g; g = f; f = e; e = (d + t1) | 0; d = cc; cc = b; b = a; a = (t1 + t2) | 0;
+      }
+      H[0] = (H[0] + a) | 0; H[1] = (H[1] + b) | 0; H[2] = (H[2] + cc) | 0; H[3] = (H[3] + d) | 0;
+      H[4] = (H[4] + e) | 0; H[5] = (H[5] + f) | 0; H[6] = (H[6] + g) | 0; H[7] = (H[7] + h) | 0;
+    }
+    return H.map((x) => (x >>> 0).toString(16).padStart(8, '0')).join('');
+  }
+  async function hashSenha(senha, salt) {
+    const bytes = new TextEncoder().encode(salt + ':' + normalizarSenha(senha));
+    try {
+      if (window.crypto && crypto.subtle && window.isSecureContext !== false) {
+        const buf = await crypto.subtle.digest('SHA-256', bytes);
+        return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+      }
+    } catch (e) { /* usa a reserva */ }
+    return sha256Js(bytes);
+  }
+  // Disponível para o teste automático (não revela nada sobre a senha)
+  window.__natalHash = { hashSenha, sha256Js, normalizarSenha };
+
+  async function enviarSenha(e) {
+    e.preventDefault();
+    if (estado.revelando) return;
+    const campo = $('#campoSenha');
+    const valor = campo.value;
+    if (!normalizarSenha(valor)) { toast('Digita a senha primeiro, curiosa 😅'); campo.focus(); return; }
+    const h = await hashSenha(valor, CONFIG.senha.salt);
+    if (h === String(CONFIG.senha.hash).toLowerCase().trim()) {
+      campo.value = '';
+      if (!MODO_TESTE) lsSet('presenteLiberado', '1');
+      estado.presente = 'destravada';
+      atualizarPresente();
+      toast('Senha certa! Liberando a Caixa Presidencial… 🔑', 'ouro');
+      revelar();
+    } else {
+      const card = $('#cardPresente');
+      card.classList.remove('balanca'); void card.offsetWidth; card.classList.add('balanca');
+      Som.erro();
+      vibrar([100, 50, 100]);
+      $('#presenteMsg').textContent = 'Senha errada. Boa tentativa, curiosa 🕵️';
+      toast('Senha errada. Boa tentativa, curiosa 🕵️', 'tribunal');
+      campo.select();
+    }
+  }
+
+  /* ---------- A grande revelação ---------- */
+  async function revelar() {
+    if (estado.revelando) return;
+    estado.revelando = true;
+    const caixa = $('#caixa'), ov = $('#contagem');
+    try {
+      caixa.scrollIntoView({ behavior: REDUZIDO ? 'auto' : 'smooth', block: 'center' });
+    } catch (e) { /* ok */ }
+    await sleep(500);
+    caixa.classList.add('tremendo');
+    $('#presenteMsg').textContent = '';
+    ov.innerHTML = '<div class="verificando">Verificando se a Boss merece… 🔍</div>';
+    ov.hidden = false;
+    for (let i = 0; i < 4; i++) tom(300 + i * 80, 0.12, { tipo: 'triangle', vol: 0.06, quando: i * 0.35 });
+    await sleep(1900);
+    for (const n of [3, 2, 1]) {
+      ov.innerHTML = '<div class="numero">' + n + '</div>';
+      Som.tique();
+      vibrar(40);
+      await sleep(850);
+    }
+    ov.hidden = true;
+    ov.innerHTML = '';
+    caixa.classList.remove('tremendo');
+    estado.presente = 'aberta';
+    if (!MODO_TESTE) lsSet('presenteAberto', '1');
+    atualizarPresente();
+    flash();
+    Som.fanfarra();
+    const r = caixa.getBoundingClientRect();
+    Confete.estouro(r.left + r.width / 2, r.top + r.height * 0.3, 140, { vel: 15 });
+    Confete.chuva(170);
+    await sleep(900);
+    estado.revelando = false;
+    abrirCartao();
+  }
+
+  let focoAntes = null;
+  function abrirCartao() {
+    const p = CONFIG.presente;
+    $('#presTitulo').textContent = p.titulo;
+    $('#presNome').textContent = p.nome;
+    $('#presDesc').textContent = p.descricao;
+    $('#presFrase').textContent = p.frase;
+    const fig = $('#presFoto');
+    fig.hidden = true;
+    fig.textContent = '';
+    if (p.foto) {
+      const img = new Image();
+      img.alt = 'Foto do presente: ' + p.nome;
+      img.decoding = 'async';
+      img.onload = () => { fig.textContent = ''; fig.appendChild(img); fig.hidden = false; };
+      img.onerror = () => { fig.hidden = true; };
+      img.src = p.foto;
+    }
+    const cod = String(p.codigo || '').trim();
+    $('#presCodigo').hidden = !cod;
+    $('#presCodigoTxt').textContent = cod;
+    focoAntes = document.activeElement;
+    $('#modalPresente').hidden = false;
+    document.body.classList.add('travado');
+    setTimeout(() => $('#modalFechar').focus({ preventScroll: true }), 50);
+  }
+  function fecharCartao() {
+    $('#modalPresente').hidden = true;
+    document.body.classList.remove('travado');
+    const alvo = focoAntes && document.contains(focoAntes) && focoAntes !== document.body ? focoAntes : $('#caixa');
+    try { alvo.focus({ preventScroll: true }); } catch (e) { /* ok */ }
+  }
+  // Mantém o foco do teclado dentro do cartão aberto
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Tab' || $('#modalPresente').hidden) return;
+    const foc = Array.from($('#modalPresente').querySelectorAll('button:not([hidden]), [href]')).filter((el) => el.offsetParent !== null);
+    if (!foc.length) return;
+    const pri = foc[0], ult = foc[foc.length - 1];
+    if (e.shiftKey && document.activeElement === pri) { ult.focus(); e.preventDefault(); }
+    else if (!e.shiftKey && document.activeElement === ult) { pri.focus(); e.preventDefault(); }
+  });
+
+  /* =====================================================================
+     INÍCIO
+     ===================================================================== */
+  function iniciar() {
+    montarBloqueio();
+    montarAbertura();
+    montarFicha();
+    montarPesquisa();
+    montarChecagem();
+    montarUrna();
+    montarVideos();
+    montarPresente();
+    if (lsGet('votou') === '1') liberarConteudo(false);
+    if (FEZ_RESET) setTimeout(() => toast('🧹 Tudo zerado (voto, presente e mudo). Pode testar de novo!', 'ouro'), 400);
+    if (MODO_TESTE) setTimeout(() => toast('🧪 Modo teste: a caixa destrava 20 segundos depois de abrir a página', 'ouro'), FEZ_RESET ? 1600 : 400);
+  }
+  iniciar();
+})();
+</script>
+</body>
+</html>
